@@ -8,6 +8,14 @@ import sharp from 'sharp'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import { Posts } from './collections/Posts'
+import { Projects } from './collections/Projects'
+import { Pages } from './collections/Pages'
+import { Authors } from './collections/Authors'
+import { Categories } from './collections/Categories'
+
+import { PortfolioSettings } from './globals/PortfolioSettings'
+import { SaunaBuildSettings } from './globals/SaunaBuildSettings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -19,7 +27,8 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media],
+  collections: [Users, Media, Posts, Projects, Pages, Authors, Categories],
+  globals: [PortfolioSettings, SaunaBuildSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
