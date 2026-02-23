@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Portfolio Colors */
+  --color-portfolio-bg: #FAFAF6;
+  --color-portfolio-bg-alt: #FFFFFF;
+  --color-portfolio-dark: #1A1510;
+  --color-portfolio-text: #1A1510;
+  --color-portfolio-text-secondary: #4A3D2E;
+  --color-portfolio-text-muted: #6B5D4D;
+  --color-portfolio-text-subtle: #8A7E6E;
+  --color-portfolio-text-on-dark: #FAFAF6;
+  --color-portfolio-text-dimmed: #A09482;
+  --color-portfolio-accent: #B77934;
+  --color-portfolio-accent-light: rgba(183, 121, 52, 0.08);
+  --color-portfolio-border: rgba(44, 36, 22, 0.05);
+  --color-portfolio-border-hover: rgba(183, 121, 52, 0.25);
+  --color-portfolio-status-active: #4C854C;
+  --color-portfolio-status-growing: #B77934;
+
+  /* Sauna Build Colors */
+  --color-sauna-bg: #FAF6F0;
+  --color-sauna-bg-alt: #FFFFFF;
+  --color-sauna-dark: #2C2416;
+  --color-sauna-text: #2C2416;
+  --color-sauna-text-secondary: #4A3D2E;
+  --color-sauna-text-muted: #8A7E6E;
+  --color-sauna-accent: #C17F3E;
+  --color-sauna-accent-hover: #A86B2F;
+  --color-sauna-border: rgba(193, 127, 62, 0.12);
+  --color-sauna-recovery: #6B8F71;
+  --color-sauna-design: #B77934;
+  --color-sauna-category-sauna: #8B6F4E;
+
+  /* Fonts — CSS variables set by next/font in layout.tsx */
+  --font-instrument: var(--font-instrument-serif), serif;
+  --font-dm-serif: var(--font-dm-serif-display), serif;
+  --font-sans: var(--font-source-sans), 'Source Sans 3', sans-serif;
+  --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
+}
