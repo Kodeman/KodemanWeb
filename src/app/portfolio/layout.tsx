@@ -1,13 +1,6 @@
-import type { Metadata } from 'next'
+import { generatePortfolioMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
-  title: {
-    default: 'Kody Kochaver — Artificial Integration',
-    template: '%s — Kody Kochaver',
-  },
-  description:
-    'I bring complex systems together and make them simple. Helping people and organizations integrate AI into real life with intention.',
-}
+export const metadata = generatePortfolioMetadata()
 
 export default function PortfolioLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>

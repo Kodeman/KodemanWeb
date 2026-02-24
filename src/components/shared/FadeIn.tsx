@@ -8,7 +8,6 @@ interface FadeInProps {
   delay?: number
   duration?: number
   className?: string
-  as?: keyof React.JSX.IntrinsicElements
 }
 
 export function FadeIn({
@@ -16,7 +15,6 @@ export function FadeIn({
   delay = 0,
   duration = 800,
   className,
-  as: Component = 'div',
 }: FadeInProps) {
   const ref = useRef<HTMLDivElement>(null)
   const [isVisible, setIsVisible] = useState(false)
@@ -40,7 +38,7 @@ export function FadeIn({
   }, [])
 
   return (
-    <Component
+    <div
       ref={ref}
       className={cn(className)}
       style={{
@@ -50,6 +48,6 @@ export function FadeIn({
       }}
     >
       {children}
-    </Component>
+    </div>
   )
 }

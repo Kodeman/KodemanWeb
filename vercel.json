@@ -1,0 +1,88 @@
+{
+  "redirects": [
+    {
+      "source": "/post/the-journey-behind-the-sauna-build",
+      "destination": "/posts/the-journey-behind-the-sauna-build",
+      "permanent": true
+    },
+    {
+      "source": "/post/don-t-do-it-alone",
+      "destination": "/posts/dont-do-it-alone",
+      "permanent": true
+    },
+    {
+      "source": "/post/finding-clarity-in-chaos-the-power-of-intention",
+      "destination": "/posts/finding-clarity-in-chaos-the-power-of-intention",
+      "permanent": true
+    },
+    {
+      "source": "/post/sauna-intentions-a-guide-to-your-four-keywords",
+      "destination": "/posts/sauna-intentions-a-guide-to-your-four-keywords",
+      "permanent": true
+    },
+    {
+      "source": "/post/setback-crafting-a-better-path-forward",
+      "destination": "/posts/setbacks-crafting-a-better-path-forward",
+      "permanent": true
+    },
+    {
+      "source": "/post/building-strong-one-step-at-a-time-celebrating-the-foundation-of-our-diy-sauna",
+      "destination": "/posts/building-strong-one-step-at-a-time",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/posts",
+      "permanent": true
+    },
+    {
+      "source": "/blog/categories/recovery",
+      "destination": "/categories/recovery",
+      "permanent": true
+    },
+    {
+      "source": "/blog/categories/design",
+      "destination": "/categories/design",
+      "permanent": true
+    },
+    {
+      "source": "/blog/categories/sauna",
+      "destination": "/categories/sauna",
+      "permanent": true
+    },
+    {
+      "source": "/group/the-sauna-build-group/discussion",
+      "destination": "/community",
+      "permanent": true
+    },
+    {
+      "source": "/post/:slug",
+      "destination": "/posts/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/blog/categories/:cat",
+      "destination": "/categories/:cat",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        }
+      ]
+    }
+  ]
+}

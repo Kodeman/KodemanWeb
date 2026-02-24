@@ -5,8 +5,13 @@ export function middleware(request: NextRequest) {
   const hostname = request.headers.get('host') || ''
   const url = request.nextUrl.clone()
 
-  // Skip Payload admin and API routes
-  if (url.pathname.startsWith('/admin') || url.pathname.startsWith('/api')) {
+  // Skip Payload admin, API routes, and already-prefixed paths
+  if (
+    url.pathname.startsWith('/admin') ||
+    url.pathname.startsWith('/api') ||
+    url.pathname.startsWith('/portfolio') ||
+    url.pathname.startsWith('/sauna-build')
+  ) {
     return NextResponse.next()
   }
 

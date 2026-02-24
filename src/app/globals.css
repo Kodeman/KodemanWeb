@@ -37,4 +37,18 @@
   --font-dm-serif: var(--font-dm-serif-display), serif;
   --font-sans: var(--font-source-sans), 'Source Sans 3', sans-serif;
   --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
+
+  /* Animations */
+  --animate-hero-fade-in: hero-fade-in 0.8s ease-out forwards;
+}
+
+@keyframes hero-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
