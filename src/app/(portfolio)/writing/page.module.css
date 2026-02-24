@@ -1,0 +1,55 @@
+.hero {
+  padding-top: 140px;
+  padding-bottom: var(--space-xl);
+}
+
+.subtitle {
+  margin-top: 16px;
+  max-width: 540px;
+}
+
+.heading {
+  margin-top: 16px;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 0 0 var(--space-lg);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.filterBtn {
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border: 1px solid var(--color-rule);
+  background: transparent;
+  color: var(--color-umber);
+  cursor: pointer;
+  border-radius: 2px;
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.filterBtn:hover {
+  border-color: var(--color-steel-rule);
+  color: var(--color-steel);
+}
+
+.filterBtnActive {
+  background: var(--color-steel-faint);
+  border-color: var(--color-steel-rule);
+  color: var(--color-steel);
+}
+
+/* Writing list */
+.list {
+  padding-bottom: var(--space-3xl);
+}

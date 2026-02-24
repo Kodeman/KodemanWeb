@@ -8,9 +8,9 @@ import type { Post, Media } from '@/payload-types'
 const PORTFOLIO_URL = 'https://kochaver.com'
 const SAUNA_URL = 'https://thesaunabuild.com'
 
-const PORTFOLIO_TITLE = 'Kody Kochaver \u2014 Artificial Integration'
+const PORTFOLIO_TITLE = 'Kody Kochaver \u2014 Builder, Integrator, Architect'
 const PORTFOLIO_DESCRIPTION =
-  'I bring complex systems together and make them simple. Helping people and organizations integrate AI into real life with intention.'
+  'I bring complex systems together and make them simple. From enterprise AV to AI agents \u2014 fifteen years of making technology disappear.'
 
 const SAUNA_TITLE = 'The Sauna Build \u2014 One Board at a Time'
 const SAUNA_DESCRIPTION =
@@ -39,6 +39,7 @@ export function generatePortfolioMetadata(overrides: Metadata = {}): Metadata {
       url: PORTFOLIO_URL,
       siteName: 'Kody Kochaver',
       type: 'website',
+      images: ['/og-image.jpg'],
       ...overrides.openGraph,
     },
     twitter: {
@@ -48,7 +49,6 @@ export function generatePortfolioMetadata(overrides: Metadata = {}): Metadata {
       ...overrides.twitter,
     },
     ...overrides,
-    // Re-apply structured fields so spread doesn't clobber them
     ...(overrides.title ? { title } : {}),
   }
 }
@@ -82,6 +82,31 @@ export function generateSaunaMetadata(overrides: Metadata = {}): Metadata {
     },
     ...overrides,
     ...(overrides.title ? { title } : {}),
+  }
+}
+
+export function generatePortfolioArticleMetadata(post: { title: string; excerpt?: string | null; publishedDate: string; slug: string }): Metadata {
+  const description = post.excerpt ? post.excerpt.slice(0, 160) : PORTFOLIO_DESCRIPTION
+
+  return {
+    title: `${post.title} \u2014 Kody Kochaver`,
+    description,
+    metadataBase: new URL(PORTFOLIO_URL),
+    alternates: { canonical: `/writing/${post.slug}` },
+    openGraph: {
+      title: `${post.title} \u2014 Kody Kochaver`,
+      description,
+      url: `${PORTFOLIO_URL}/writing/${post.slug}`,
+      siteName: 'Kody Kochaver',
+      type: 'article',
+      ...(post.publishedDate ? { publishedTime: post.publishedDate } : {}),
+      images: ['/og-image.jpg'],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${post.title} \u2014 Kody Kochaver`,
+      description,
+    },
   }
 }
 
@@ -121,12 +146,28 @@ export function personJsonLd() {
     '@type': 'Person',
     name: 'Kody Kochaver',
     url: PORTFOLIO_URL,
-    jobTitle: 'Artificial Integration',
+    jobTitle: 'Builder, Integrator, Architect',
     description: PORTFOLIO_DESCRIPTION,
     sameAs: [
       'https://github.com/kodykochaver',
       'https://linkedin.com/in/kodykochaver',
     ],
+  }
+}
+
+export function articleJsonLd(post: { title: string; excerpt?: string | null; publishedDate: string; slug: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    description: post.excerpt ? post.excerpt.slice(0, 160) : undefined,
+    url: `${PORTFOLIO_URL}/writing/${post.slug}`,
+    datePublished: post.publishedDate,
+    author: {
+      '@type': 'Person',
+      name: 'Kody Kochaver',
+      url: PORTFOLIO_URL,
+    },
   }
 }
 

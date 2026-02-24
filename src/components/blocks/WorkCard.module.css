@@ -1,0 +1,38 @@
+.card {
+  border: 1px solid var(--color-rule);
+  background: var(--color-cream);
+  padding: 36px 32px;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.card:hover {
+  border-color: var(--color-steel-rule);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
+}
+
+.title {
+  font-family: var(--font-display), serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--color-ink);
+  margin-top: 12px;
+  line-height: 1.35;
+}
+
+.description {
+  font-family: var(--font-body), serif;
+  font-size: 15px;
+  color: var(--color-walnut);
+  line-height: 1.75;
+  margin-top: 10px;
+}
+
+.linkText {
+  font-family: var(--font-ui), sans-serif;
+  font-size: 12px;
+  color: var(--color-steel);
+  margin-top: 20px;
+  display: inline-block;
+}

@@ -1,0 +1,8 @@
+/* ═══════════════════════════════════════════════════════════
+   Portfolio Global Styles — kochaver.com
+   Tokens and animation imports only. Element-level styles
+   are scoped via the portfolio layout CSS module.
+   ═══════════════════════════════════════════════════════════ */
+
+@import './tokens.css';
+@import './animations.css';

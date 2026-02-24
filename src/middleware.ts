@@ -1,31 +1,29 @@
-import { NextResponse } from 'next/server'
-import type { NextRequest } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 
 export function middleware(request: NextRequest) {
   const hostname = request.headers.get('host') || ''
-  const url = request.nextUrl.clone()
+  const pathname = request.nextUrl.pathname
 
-  // Skip Payload admin, API routes, and already-prefixed paths
-  if (
-    url.pathname.startsWith('/admin') ||
-    url.pathname.startsWith('/api') ||
-    url.pathname.startsWith('/portfolio') ||
-    url.pathname.startsWith('/sauna-build')
-  ) {
+  // kochaver.com → (portfolio) route group
+  // No rewrite needed — (portfolio) is the default route group
+  if (hostname.includes('kochaver.com') || hostname.includes('localhost')) {
     return NextResponse.next()
   }
 
-  // Route based on domain
+  // thesaunabuild.com → sauna-build routes
   if (hostname.includes('thesaunabuild.com')) {
-    url.pathname = `/sauna-build${url.pathname}`
-    return NextResponse.rewrite(url)
+    // Skip if already on sauna-build paths
+    if (pathname.startsWith('/sauna-build')) {
+      return NextResponse.next()
+    }
+    return NextResponse.rewrite(
+      new URL(`/sauna-build${pathname}`, request.url)
+    )
   }
 
-  // Default to portfolio (kochaver.com, localhost, etc.)
-  url.pathname = `/portfolio${url.pathname}`
-  return NextResponse.rewrite(url)
+  return NextResponse.next()
 }
 
 export const config = {
-  matcher: ['/((?!_next|static|favicon.ico|admin|api).*)'],
+  matcher: ['/((?!api|_next|_static|_vercel|favicon.ico|admin).*)'],
 }

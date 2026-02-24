@@ -5,6 +5,8 @@ import { seedCategories } from './categories'
 import { seedProjects } from './projects'
 import { seedPosts } from './posts'
 import { seedGlobals } from './globals'
+import { seedPortfolioPosts } from './portfolio-posts'
+import { seedPortfolioProjects } from './portfolio-projects'
 
 async function seed() {
   const payload = await getPayload({ config: await config })
@@ -26,6 +28,13 @@ async function seed() {
 
   await seedGlobals(payload)
   console.log('Globals seeded')
+
+  // Portfolio-specific seed data
+  await seedPortfolioProjects(payload)
+  console.log('Portfolio projects seeded')
+
+  await seedPortfolioPosts(payload)
+  console.log('Portfolio posts seeded')
 
   console.log('')
   console.log('Seed complete!')

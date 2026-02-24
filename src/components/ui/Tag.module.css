@@ -1,0 +1,12 @@
+.tag {
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-steel);
+  background: var(--color-steel-faint);
+  padding: 3px 8px;
+  border-radius: 2px;
+  display: inline-block;
+  line-height: 1;
+}

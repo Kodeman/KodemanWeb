@@ -4,14 +4,14 @@ import { formatSlug } from '../hooks/formatSlug'
 export const Projects: CollectionConfig = {
   slug: 'projects',
   admin: {
-    useAsTitle: 'title',
+    useAsTitle: 'name',
   },
   access: {
     read: () => true,
   },
   fields: [
     {
-      name: 'title',
+      name: 'name',
       type: 'text',
       required: true,
     },
@@ -25,45 +25,41 @@ export const Projects: CollectionConfig = {
       },
     },
     {
-      name: 'statusLabel',
-      type: 'select',
-      options: [
-        { label: 'Active Build', value: 'active' },
-        { label: 'Growing', value: 'growing' },
-        { label: 'Complete', value: 'complete' },
-      ],
+      name: 'tagLabel',
+      type: 'text',
+      required: true,
+    },
+    {
+      name: 'role',
+      type: 'text',
+      required: true,
     },
     {
       name: 'description',
-      type: 'richText',
-    },
-    {
-      name: 'shortDescription',
       type: 'textarea',
-      maxLength: 200,
+      required: true,
     },
     {
-      name: 'tags',
-      type: 'array',
-      fields: [{ name: 'tag', type: 'text' }],
-    },
-    {
-      name: 'links',
-      type: 'array',
-      fields: [
-        { name: 'label', type: 'text' },
-        { name: 'url', type: 'text' },
-      ],
-    },
-    {
-      name: 'featuredImage',
-      type: 'upload',
-      relationTo: 'media',
+      name: 'linkText',
+      type: 'text',
     },
     {
       name: 'sortOrder',
       type: 'number',
-      defaultValue: 0,
+      required: true,
+    },
+    {
+      name: 'dataPoints',
+      type: 'array',
+      maxRows: 4,
+      fields: [
+        { name: 'value', type: 'text', required: true },
+        { name: 'label', type: 'text', required: true },
+      ],
+    },
+    {
+      name: 'caseStudy',
+      type: 'richText',
     },
   ],
 }
