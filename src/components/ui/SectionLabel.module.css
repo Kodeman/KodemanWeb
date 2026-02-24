@@ -1,9 +1,0 @@
-.label {
-  font-family: var(--font-mono), monospace;
-  font-size: 9px;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: var(--color-umber);
-  margin-bottom: 32px;
-  line-height: 1;
-}

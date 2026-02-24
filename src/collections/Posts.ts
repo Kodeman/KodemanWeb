@@ -27,52 +27,20 @@ export const Posts: CollectionConfig = {
       },
     },
     {
-      name: 'publishedDate',
-      type: 'date',
+      name: 'site',
+      type: 'select',
       required: true,
+      options: [
+        { label: 'kochaver.com', value: 'portfolio' },
+        { label: 'The Sauna Build', value: 'sauna-build' },
+      ],
+      defaultValue: 'sauna-build',
       admin: { position: 'sidebar' },
     },
     {
       name: 'category',
-      type: 'select',
-      required: true,
-      options: [
-        { label: 'Observation', value: 'observation' },
-        { label: 'Position', value: 'position' },
-        { label: 'Reflection', value: 'reflection' },
-        { label: 'Build Update', value: 'build' },
-      ],
-      admin: { position: 'sidebar' },
-    },
-    {
-      name: 'excerpt',
-      type: 'textarea',
-      required: true,
-    },
-    {
-      name: 'content',
-      type: 'richText',
-      required: true,
-    },
-    {
-      name: 'site',
-      type: 'select',
-      required: true,
-      defaultValue: 'portfolio',
-      options: [
-        { label: 'Portfolio (kochaver.com)', value: 'portfolio' },
-        { label: 'Sauna (thesaunabuild.com)', value: 'sauna' },
-      ],
-      admin: { position: 'sidebar' },
-    },
-    {
-      name: 'status',
-      type: 'select',
-      defaultValue: 'draft',
-      options: [
-        { label: 'Draft', value: 'draft' },
-        { label: 'Published', value: 'published' },
-      ],
+      type: 'relationship',
+      relationTo: 'categories',
       admin: { position: 'sidebar' },
     },
     {
@@ -81,9 +49,38 @@ export const Posts: CollectionConfig = {
       relationTo: 'media',
     },
     {
+      name: 'excerpt',
+      type: 'textarea',
+      maxLength: 300,
+    },
+    {
+      name: 'content',
+      type: 'richText',
+    },
+    {
+      name: 'tags',
+      type: 'array',
+      fields: [{ name: 'tag', type: 'text' }],
+    },
+    {
       name: 'author',
       type: 'relationship',
       relationTo: 'authors',
+      admin: { position: 'sidebar' },
+    },
+    {
+      name: 'status',
+      type: 'select',
+      options: [
+        { label: 'Draft', value: 'draft' },
+        { label: 'Published', value: 'published' },
+      ],
+      defaultValue: 'draft',
+      admin: { position: 'sidebar' },
+    },
+    {
+      name: 'publishedDate',
+      type: 'date',
       admin: { position: 'sidebar' },
     },
     {
@@ -96,8 +93,9 @@ export const Posts: CollectionConfig = {
       name: 'seo',
       type: 'group',
       fields: [
-        { name: 'metaTitle', type: 'text', label: 'SEO Title' },
-        { name: 'metaDescription', type: 'textarea', label: 'Meta Description' },
+        { name: 'title', type: 'text', label: 'SEO Title' },
+        { name: 'description', type: 'textarea', label: 'Meta Description', maxLength: 160 },
+        { name: 'image', type: 'upload', relationTo: 'media', label: 'OG Image' },
       ],
     },
   ],

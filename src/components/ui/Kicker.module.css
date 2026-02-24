@@ -1,8 +1,0 @@
-.kicker {
-  font-family: var(--font-mono), monospace;
-  font-size: 9px;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: var(--color-steel);
-  line-height: 1;
-}

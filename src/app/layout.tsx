@@ -1,10 +1,8 @@
 import type { Metadata } from 'next'
-import { Instrument_Serif, Source_Sans_3, DM_Serif_Display } from 'next/font/google'
-import { libreBaskerville, crimsonPro, instrumentSans, jetbrainsMono, archivo } from '@/lib/fonts'
+import { Instrument_Serif, Source_Sans_3, JetBrains_Mono, DM_Serif_Display } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
 import './globals.css'
 
-// Legacy fonts for sauna-build site
 const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
   weight: '400',
@@ -16,6 +14,13 @@ const sourceSans = Source_Sans_3({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600'],
   variable: '--font-source-sans',
+  display: 'swap',
+})
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-jetbrains-mono',
   display: 'swap',
 })
 
@@ -34,9 +39,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${sourceSans.variable} ${dmSerifDisplay.variable} ${libreBaskerville.variable} ${crimsonPro.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} ${archivo.variable}`}
+      className={`${instrumentSerif.variable} ${sourceSans.variable} ${jetbrainsMono.variable} ${dmSerifDisplay.variable}`}
     >
-      <body>
+      <body className="font-sans antialiased">
         {children}
         <Analytics />
       </body>
