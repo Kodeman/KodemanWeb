@@ -1,21 +1,56 @@
+'use client'
+
 import Link from 'next/link'
 
 export function SaunaHero() {
   return (
-    <section className="bg-sauna-dark min-h-[60vh] flex items-center justify-center">
-      <div className="text-center px-6">
-        <h1 className="font-dm-serif text-5xl md:text-6xl text-[#FAF6F0]">
-          The Sauna Build
-        </h1>
-        <p className="font-mono text-[0.7rem] uppercase tracking-[0.15em] text-sauna-accent mt-4">
-          ONE BOARD AT A TIME
-        </p>
-        <Link
-          href="/sauna-build/posts"
-          className="inline-block border border-[#FAF6F0]/30 text-[#FAF6F0] px-6 py-2.5 rounded font-sans text-sm mt-8 hover:bg-sauna-accent hover:border-sauna-accent transition-all"
-        >
-          Learn More
-        </Link>
+    <section
+      className="min-h-screen flex items-center"
+      style={{
+        background: 'linear-gradient(135deg, #8FADB8 0%, #9E7B8E 55%, #B07090 100%)',
+      }}
+    >
+      <div className="w-full max-w-[1200px] mx-auto px-6 md:px-12">
+        <div className="md:ml-[10%]">
+          {/* Title — staggered fade-up */}
+          <h1 className="font-sauna-display font-light text-white text-[48px] md:text-[72px] leading-[1.05]">
+            <span
+              className="block opacity-0 animate-sauna-fade-up"
+              style={{ animationDelay: '0.1s', animationFillMode: 'forwards' }}
+            >
+              The
+            </span>
+            <span
+              className="block opacity-0 animate-sauna-fade-up"
+              style={{ animationDelay: '0.25s', animationFillMode: 'forwards' }}
+            >
+              Sauna
+            </span>
+            <span
+              className="block opacity-0 animate-sauna-fade-up"
+              style={{ animationDelay: '0.4s', animationFillMode: 'forwards' }}
+            >
+              Build
+            </span>
+          </h1>
+
+          {/* Tagline */}
+          <p
+            className="font-sans text-[0.8rem] uppercase tracking-[0.15em] text-white/80 mt-6 opacity-0 animate-sauna-fade-up"
+            style={{ animationDelay: '0.6s', animationFillMode: 'forwards' }}
+          >
+            ONE BOARD AT A TIME
+          </p>
+
+          {/* CTA */}
+          <Link
+            href="/sauna-build/posts"
+            className="inline-block bg-white text-sauna-charcoal px-8 py-3 rounded-full font-sans text-sm mt-8 hover:shadow-lg transition-shadow opacity-0 animate-sauna-fade-up"
+            style={{ animationDelay: '0.8s', animationFillMode: 'forwards' }}
+          >
+            Learn More
+          </Link>
+        </div>
       </div>
     </section>
   )

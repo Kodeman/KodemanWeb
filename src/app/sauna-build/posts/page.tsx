@@ -39,14 +39,13 @@ export default async function SaunaBuildPostsPage({ searchParams }: PostsPagePro
       collection: 'posts',
       where: { and: whereConditions },
       sort: '-publishedDate',
-      depth: 1,
+      depth: 2,
     })
     posts = result.docs
   } catch {
-    // Database not connected - render with fallback data
+    // Database not connected
   }
 
-  // Filter by category client-side if category param is present
   const filteredPosts = category
     ? posts.filter((post: any) => {
         const catSlug =
@@ -58,52 +57,66 @@ export default async function SaunaBuildPostsPage({ searchParams }: PostsPagePro
   return (
     <main className="min-h-screen flex flex-col">
       <SaunaNav />
-      <div className="bg-sauna-bg flex-1">
-        <div className="max-w-[960px] mx-auto px-6 pt-12 pb-16">
-          <h1 className="font-dm-serif text-4xl mb-2">The Journey</h1>
-          <p className="font-sans text-sauna-text-secondary mb-8">
+      <div className="bg-sauna-white flex-1 pt-20">
+        <div className="max-w-[960px] mx-auto px-6 pb-16">
+          <h1 className="font-sauna-display text-4xl font-light mb-2 text-sauna-charcoal">
+            The Journey
+          </h1>
+          <p className="font-sans text-sauna-dark mb-8">
             Stories from the build, recovery insights, and design decisions.
           </p>
           <CategoryFilter activeCategory={category} />
           {filteredPosts.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {filteredPosts.map((post: any) => (
-                <PostCard
-                  key={post.id}
-                  title={post.title}
-                  slug={post.slug}
-                  excerpt={post.excerpt}
-                  categoryName={
-                    typeof post.category === 'object'
-                      ? post.category?.name
-                      : undefined
-                  }
-                  categorySlug={
-                    typeof post.category === 'object'
-                      ? post.category?.slug
-                      : undefined
-                  }
-                  publishedDate={
-                    post.publishedDate
-                      ? formatDate(post.publishedDate)
-                      : undefined
-                  }
-                  readingTime={
-                    post.content
-                      ? calculateReadingTime(JSON.stringify(post.content))
-                      : undefined
-                  }
-                  featuredImageUrl={
-                    typeof post.featuredImage === 'object'
-                      ? post.featuredImage?.url
-                      : undefined
-                  }
-                />
-              ))}
+            <div className="flex flex-col divide-y divide-sauna-light-gray">
+              {filteredPosts.map((post: any) => {
+                const author = typeof post.author === 'object' ? post.author : null
+                return (
+                  <div key={post.id} className="py-6 first:pt-0 last:pb-0">
+                    <PostCard
+                      title={post.title}
+                      slug={post.slug}
+                      excerpt={post.excerpt}
+                      categoryName={
+                        typeof post.category === 'object'
+                          ? post.category?.name
+                          : undefined
+                      }
+                      categorySlug={
+                        typeof post.category === 'object'
+                          ? post.category?.slug
+                          : undefined
+                      }
+                      publishedDate={
+                        post.publishedDate
+                          ? formatDate(post.publishedDate)
+                          : undefined
+                      }
+                      readingTime={
+                        post.content
+                          ? calculateReadingTime(JSON.stringify(post.content))
+                          : undefined
+                      }
+                      featuredImageUrl={
+                        typeof post.featuredImage === 'object'
+                          ? post.featuredImage?.url
+                          : undefined
+                      }
+                      authorName={author?.name}
+                      authorAvatarUrl={
+                        typeof author?.avatar === 'object'
+                          ? author.avatar?.url
+                          : undefined
+                      }
+                      likeCount={post.likeCount}
+                      variant="horizontal"
+                    />
+                  </div>
+                )
+              })}
             </div>
           ) : (
             <div className="text-center py-16">
-              <p className="font-sans text-sauna-text-muted">
+              <p className="font-sans text-sauna-medium-gray">
                 {category
                   ? `No posts found in this category yet.`
                   : `No posts published yet. Check back soon.`}

@@ -11,8 +11,6 @@ export function ContactForm({ site = 'sauna-build' }: ContactFormProps) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
 
-  const accent = site === 'portfolio' ? 'portfolio' : 'sauna'
-
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setStatus('loading')
@@ -50,6 +48,8 @@ export function ContactForm({ site = 'sauna-build' }: ContactFormProps) {
     )
   }
 
+  const isPortfolio = site === 'portfolio'
+
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -65,7 +65,9 @@ export function ContactForm({ site = 'sauna-build' }: ContactFormProps) {
             className={cn(
               'w-full rounded-md border px-4 py-2.5 font-sans text-sm',
               'focus:outline-none focus:ring-2',
-              `border-${accent}-border focus:ring-${accent}-accent/30`,
+              isPortfolio
+                ? 'border-portfolio-border focus:ring-portfolio-accent/30'
+                : 'border-sauna-light-gray focus:ring-sauna-teal/30',
             )}
           />
         </div>
@@ -81,7 +83,9 @@ export function ContactForm({ site = 'sauna-build' }: ContactFormProps) {
             className={cn(
               'w-full rounded-md border px-4 py-2.5 font-sans text-sm',
               'focus:outline-none focus:ring-2',
-              `border-${accent}-border focus:ring-${accent}-accent/30`,
+              isPortfolio
+                ? 'border-portfolio-border focus:ring-portfolio-accent/30'
+                : 'border-sauna-light-gray focus:ring-sauna-teal/30',
             )}
           />
         </div>
@@ -98,7 +102,9 @@ export function ContactForm({ site = 'sauna-build' }: ContactFormProps) {
           className={cn(
             'w-full rounded-md border px-4 py-2.5 font-sans text-sm',
             'focus:outline-none focus:ring-2',
-            `border-${accent}-border focus:ring-${accent}-accent/30`,
+            isPortfolio
+              ? 'border-portfolio-border focus:ring-portfolio-accent/30'
+              : 'border-sauna-light-gray focus:ring-sauna-teal/30',
           )}
         />
       </div>
@@ -114,7 +120,9 @@ export function ContactForm({ site = 'sauna-build' }: ContactFormProps) {
           className={cn(
             'w-full rounded-md border px-4 py-2.5 font-sans text-sm resize-y',
             'focus:outline-none focus:ring-2',
-            `border-${accent}-border focus:ring-${accent}-accent/30`,
+            isPortfolio
+              ? 'border-portfolio-border focus:ring-portfolio-accent/30'
+              : 'border-sauna-light-gray focus:ring-sauna-teal/30',
           )}
         />
       </div>
@@ -125,10 +133,11 @@ export function ContactForm({ site = 'sauna-build' }: ContactFormProps) {
         type="submit"
         disabled={status === 'loading'}
         className={cn(
-          'rounded-md px-6 py-2.5 font-mono text-xs uppercase tracking-wider text-white',
+          'rounded-full px-6 py-2.5 font-sans text-sm text-white',
           'transition-colors disabled:opacity-50',
-          site === 'portfolio' && 'bg-portfolio-accent hover:bg-portfolio-accent/90',
-          site === 'sauna-build' && 'bg-sauna-accent hover:bg-sauna-accent-hover',
+          isPortfolio
+            ? 'bg-portfolio-accent hover:bg-portfolio-accent/90'
+            : 'bg-sauna-teal hover:bg-sauna-teal-bright',
         )}
       >
         {status === 'loading' ? 'Sending...' : 'Send Message'}

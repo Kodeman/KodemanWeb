@@ -1,12 +1,13 @@
 'use client'
 
 import { useRouter, useSearchParams } from 'next/navigation'
+import { cn } from '@/lib/utils'
 
 const categories = [
-  { label: 'All', slug: '', borderColor: 'border-sauna-accent' },
-  { label: 'Recovery', slug: 'recovery', borderColor: 'border-sauna-recovery' },
-  { label: 'Design', slug: 'design', borderColor: 'border-sauna-design' },
-  { label: 'Sauna', slug: 'sauna', borderColor: 'border-sauna-category-sauna' },
+  { label: 'All', slug: '' },
+  { label: 'Recovery', slug: 'recovery' },
+  { label: 'Design', slug: 'design' },
+  { label: 'Sauna', slug: 'sauna' },
 ]
 
 interface CategoryFilterProps {
@@ -35,11 +36,12 @@ export function CategoryFilter({ activeCategory }: CategoryFilterProps) {
           <button
             key={cat.slug}
             onClick={() => handleCategoryClick(cat.slug)}
-            className={`font-mono text-sm uppercase tracking-wider cursor-pointer py-2 border-b-2 transition-colors ${
+            className={cn(
+              'font-sans text-sm uppercase tracking-wider cursor-pointer py-2 transition-colors',
               isActive
-                ? `text-sauna-text ${cat.borderColor}`
-                : 'text-sauna-text-muted border-transparent hover:text-sauna-text'
-            }`}
+                ? 'text-sauna-teal-bright font-medium'
+                : 'text-sauna-medium-gray hover:text-sauna-charcoal',
+            )}
           >
             {cat.label}
           </button>

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Instrument_Serif, Source_Sans_3, JetBrains_Mono, DM_Serif_Display } from 'next/font/google'
+import { Instrument_Serif, Source_Sans_3, JetBrains_Mono, DM_Serif_Display, Nunito } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
 import './globals.css'
 
@@ -31,6 +31,13 @@ const dmSerifDisplay = DM_Serif_Display({
   display: 'swap',
 })
 
+const nunito = Nunito({
+  subsets: ['latin'],
+  weight: ['300', '400', '700'],
+  variable: '--font-nunito',
+  display: 'swap',
+})
+
 export const metadata: Metadata = {
   title: 'Kochaver Platform',
 }
@@ -39,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${sourceSans.variable} ${jetbrainsMono.variable} ${dmSerifDisplay.variable}`}
+      className={`${instrumentSerif.variable} ${sourceSans.variable} ${jetbrainsMono.variable} ${dmSerifDisplay.variable} ${nunito.variable}`}
     >
       <body className="font-sans antialiased">
         {children}

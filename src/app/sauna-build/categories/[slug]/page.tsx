@@ -96,13 +96,13 @@ export default async function SaunaBuildCategoryPage({ params }: CategoryPagePro
   return (
     <main className="min-h-screen flex flex-col">
       <SaunaNav />
-      <div className="bg-sauna-bg flex-1">
-        <div className="max-w-[960px] mx-auto px-6 pt-12 pb-16">
-          <h1 className="font-dm-serif text-4xl mb-2 text-sauna-text">
+      <div className="bg-sauna-white flex-1 pt-20">
+        <div className="max-w-[960px] mx-auto px-6 pb-16">
+          <h1 className="font-sauna-display text-4xl font-light mb-2 text-sauna-charcoal">
             {category.name}
           </h1>
           {category.description && (
-            <p className="font-sans text-sauna-text-secondary mb-8">
+            <p className="font-sans text-sauna-dark mb-8">
               {category.description}
             </p>
           )}
@@ -137,7 +137,7 @@ export default async function SaunaBuildCategoryPage({ params }: CategoryPagePro
             </div>
           ) : (
             <div className="text-center py-16">
-              <p className="font-sans text-sauna-text-muted">
+              <p className="font-sans text-sauna-medium-gray">
                 No posts in this category yet. Check back soon.
               </p>
             </div>

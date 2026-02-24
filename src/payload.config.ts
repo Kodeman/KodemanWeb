@@ -13,6 +13,7 @@ import { Projects } from './collections/Projects'
 import { Pages } from './collections/Pages'
 import { Authors } from './collections/Authors'
 import { Categories } from './collections/Categories'
+import { Comments } from './collections/Comments'
 
 import { PortfolioSettings } from './globals/PortfolioSettings'
 import { SaunaBuildSettings } from './globals/SaunaBuildSettings'
@@ -27,7 +28,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Posts, Projects, Pages, Authors, Categories],
+  collections: [Users, Media, Posts, Projects, Pages, Authors, Categories, Comments],
   globals: [PortfolioSettings, SaunaBuildSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

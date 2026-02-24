@@ -16,20 +16,65 @@ export const SaunaBuildSettings: GlobalConfig = {
       type: 'text',
     },
     {
+      name: 'heroTagline',
+      type: 'text',
+      admin: {
+        description: 'Tagline displayed under the hero title (e.g. "ONE BOARD AT A TIME")',
+      },
+    },
+    {
+      name: 'buildingSection',
+      type: 'group',
+      fields: [
+        { name: 'heading', type: 'text' },
+        { name: 'content', type: 'richText' },
+      ],
+    },
+    {
+      name: 'communitySection',
+      type: 'group',
+      fields: [
+        { name: 'heading', type: 'text' },
+        { name: 'content', type: 'richText' },
+      ],
+    },
+    {
+      name: 'inspirationSection',
+      type: 'group',
+      fields: [
+        { name: 'heading', type: 'text' },
+        { name: 'content', type: 'richText' },
+      ],
+    },
+    // Legacy flat fields — keep for backward compatibility during migration
+    {
       name: 'buildingSectionText',
       type: 'richText',
+      admin: {
+        description: 'Legacy field — use buildingSection.content instead',
+        hidden: true,
+      },
     },
     {
       name: 'communitySectionText',
       type: 'richText',
+      admin: {
+        description: 'Legacy field — use communitySection.content instead',
+        hidden: true,
+      },
     },
     {
       name: 'inspirationSectionText',
       type: 'richText',
+      admin: {
+        description: 'Legacy field — use inspirationSection.content instead',
+        hidden: true,
+      },
     },
     {
       name: 'blogTeaserText',
       type: 'richText',
+      admin: { hidden: true },
     },
     {
       name: 'socialLinks',

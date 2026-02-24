@@ -5,9 +5,9 @@ import { RichText } from '@/components/shared/RichText'
 import { SaunaNav } from '@/components/sauna-build/SaunaNav'
 import { SaunaHero } from '@/components/sauna-build/SaunaHero'
 import { PostCard } from '@/components/sauna-build/PostCard'
-import { NewsletterSignup } from '@/components/sauna-build/NewsletterSignup'
 import { SaunaFooter } from '@/components/sauna-build/SaunaFooter'
 import { FadeIn } from '@/components/shared/FadeIn'
+import Link from 'next/link'
 
 export default async function SaunaBuildHomePage() {
   let settings: any = null
@@ -25,21 +25,25 @@ export default async function SaunaBuildHomePage() {
         ],
       },
       sort: '-publishedDate',
-      limit: 4,
+      limit: 6,
       depth: 1,
     })
     posts = result.docs
   } catch {
-    // Database not connected - render with fallback data
+    // Database not connected
   }
 
-  const buildingContent = settings?.buildingSection?.content
-  const communityContent = settings?.communitySection?.content
-  const inspirationContent = settings?.inspirationSection?.content
+  // Support both grouped (Phase 6) and flat (current) field structures
+  const buildingHeading = settings?.buildingSection?.heading || 'One Board at a Time'
+  const buildingContent = settings?.buildingSection?.content || settings?.buildingSectionText
+  const communityHeading = settings?.communitySection?.heading || 'Building Community'
+  const communityContent = settings?.communitySection?.content || settings?.communitySectionText
+  const inspirationHeading = settings?.inspirationSection?.heading || 'Inspiration'
+  const inspirationContent = settings?.inspirationSection?.content || settings?.inspirationSectionText
   const socialLinks = settings?.socialLinks
 
   return (
-    <main className="min-h-screen bg-sauna-bg text-sauna-text">
+    <main className="min-h-screen bg-sauna-white text-sauna-charcoal">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd()) }}
@@ -47,17 +51,17 @@ export default async function SaunaBuildHomePage() {
       <SaunaNav />
       <SaunaHero />
 
-      {/* Building Section */}
-      <section className="bg-sauna-bg py-16 md:py-24">
+      {/* Section A: One Board at a Time */}
+      <section className="bg-sauna-white py-16 md:py-24">
         <FadeIn>
-          <div className="max-w-[720px] mx-auto px-6">
-            <h2 className="font-dm-serif text-3xl mb-8">
-              {settings?.buildingSection?.heading || 'The Build'}
+          <div className="max-w-[700px] mx-auto px-6 text-center">
+            <h2 className="font-sauna-display text-3xl font-light mb-8 text-sauna-charcoal">
+              {buildingHeading}
             </h2>
             {buildingContent ? (
               <RichText content={buildingContent} site="sauna-build" />
             ) : (
-              <p className="font-sans text-sauna-text-secondary text-[1.05rem] leading-[1.85]">
+              <p className="font-sans text-sauna-dark text-[1.05rem] leading-[1.85]">
                 What started as a simple idea became something far greater. Follow along as we document every cut, every joint, and every lesson learned in this DIY sauna build journey.
               </p>
             )}
@@ -65,17 +69,17 @@ export default async function SaunaBuildHomePage() {
         </FadeIn>
       </section>
 
-      {/* Community Section */}
-      <section className="bg-white py-16 md:py-24">
+      {/* Section B: Building Community */}
+      <section className="bg-sauna-off-white py-16 md:py-24">
         <FadeIn>
-          <div className="max-w-[720px] mx-auto px-6">
-            <h2 className="font-dm-serif text-3xl mb-8">
-              {settings?.communitySection?.heading || 'Community'}
+          <div className="max-w-[700px] mx-auto px-6 text-center">
+            <h2 className="font-sauna-display text-3xl font-light mb-8 text-sauna-charcoal">
+              {communityHeading}
             </h2>
             {communityContent ? (
               <RichText content={communityContent} site="sauna-build" />
             ) : (
-              <p className="font-sans text-sauna-text-secondary text-[1.05rem] leading-[1.85]">
+              <p className="font-sans text-sauna-dark text-[1.05rem] leading-[1.85]">
                 This project is about more than wood and heat. It is about recovery, connection, and the people who share in this journey. We are building something together.
               </p>
             )}
@@ -83,17 +87,17 @@ export default async function SaunaBuildHomePage() {
         </FadeIn>
       </section>
 
-      {/* Inspiration Section */}
-      <section className="bg-sauna-bg py-16 md:py-24">
+      {/* Section C: Inspiration */}
+      <section className="bg-sauna-white py-16 md:py-24">
         <FadeIn>
-          <div className="max-w-[720px] mx-auto px-6">
-            <h2 className="font-dm-serif text-3xl mb-8">
-              {settings?.inspirationSection?.heading || 'Inspiration'}
+          <div className="max-w-[700px] mx-auto px-6 text-center">
+            <h2 className="font-sauna-display text-3xl font-light mb-8 text-sauna-charcoal">
+              {inspirationHeading}
             </h2>
             {inspirationContent ? (
               <RichText content={inspirationContent} site="sauna-build" />
             ) : (
-              <p className="font-sans text-sauna-text-secondary text-[1.05rem] leading-[1.85]">
+              <p className="font-sans text-sauna-dark text-[1.05rem] leading-[1.85]">
                 Every great build starts with a spark. Explore the ideas, traditions, and moments of clarity that shaped the vision for this sauna.
               </p>
             )}
@@ -101,54 +105,78 @@ export default async function SaunaBuildHomePage() {
         </FadeIn>
       </section>
 
-      {/* Blog Teaser */}
-      <section className="bg-white py-16 md:py-24">
+      {/* Blog Preview — Horizontal scroll carousel */}
+      <section className="bg-sauna-off-white py-16 md:py-24">
         <FadeIn>
-          <div className="max-w-[960px] mx-auto px-6">
-            <p className="font-mono text-[0.7rem] uppercase tracking-[0.15em] text-sauna-accent mb-2">
+          <div className="max-w-[1100px] mx-auto px-6">
+            <p className="font-sans text-xs uppercase tracking-[0.15em] text-sauna-teal mb-2">
               FOLLOW THE JOURNEY
             </p>
-            <h2 className="font-dm-serif text-3xl mb-8">Latest Posts</h2>
+            <h2 className="font-sauna-display text-3xl font-light mb-8 text-sauna-charcoal">
+              Latest Posts
+            </h2>
             {posts.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {posts.map((post: any) => (
-                  <PostCard
-                    key={post.id}
-                    title={post.title}
-                    slug={post.slug}
-                    excerpt={post.excerpt}
-                    categoryName={
-                      typeof post.category === 'object'
-                        ? post.category?.name
-                        : undefined
-                    }
-                    categorySlug={
-                      typeof post.category === 'object'
-                        ? post.category?.slug
-                        : undefined
-                    }
-                    publishedDate={
-                      post.publishedDate
-                        ? formatDate(post.publishedDate)
-                        : undefined
-                    }
-                    readingTime={
-                      post.content
-                        ? calculateReadingTime(
-                            JSON.stringify(post.content),
-                          )
-                        : undefined
-                    }
-                    featuredImageUrl={
-                      typeof post.featuredImage === 'object'
-                        ? post.featuredImage?.url
-                        : undefined
-                    }
-                  />
-                ))}
-              </div>
+              <>
+                <div
+                  className="flex gap-5 overflow-x-auto pb-4 -mx-6 px-6"
+                  style={{
+                    scrollSnapType: 'x mandatory',
+                    scrollbarWidth: 'none',
+                    msOverflowStyle: 'none',
+                  }}
+                >
+                  {posts.map((post: any) => (
+                    <div
+                      key={post.id}
+                      className="flex-shrink-0 w-[320px]"
+                      style={{ scrollSnapAlign: 'start' }}
+                    >
+                      <PostCard
+                        title={post.title}
+                        slug={post.slug}
+                        excerpt={post.excerpt}
+                        categoryName={
+                          typeof post.category === 'object'
+                            ? post.category?.name
+                            : undefined
+                        }
+                        categorySlug={
+                          typeof post.category === 'object'
+                            ? post.category?.slug
+                            : undefined
+                        }
+                        publishedDate={
+                          post.publishedDate
+                            ? formatDate(post.publishedDate)
+                            : undefined
+                        }
+                        readingTime={
+                          post.content
+                            ? calculateReadingTime(
+                                JSON.stringify(post.content),
+                              )
+                            : undefined
+                        }
+                        featuredImageUrl={
+                          typeof post.featuredImage === 'object'
+                            ? post.featuredImage?.url
+                            : undefined
+                        }
+                      />
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-8 text-center">
+                  <Link
+                    href="/sauna-build/posts"
+                    className="inline-block font-sans text-sm text-sauna-teal hover:text-sauna-teal-bright transition-colors"
+                  >
+                    View All Posts &rarr;
+                  </Link>
+                </div>
+              </>
             ) : (
-              <p className="font-sans text-sauna-text-muted text-sm">
+              <p className="font-sans text-sauna-medium-gray text-sm">
                 Posts are on the way. Check back soon.
               </p>
             )}
@@ -156,14 +184,6 @@ export default async function SaunaBuildHomePage() {
         </FadeIn>
       </section>
 
-      {/* Coming Soon */}
-      <section className="bg-sauna-bg py-12 text-center">
-        <p className="font-sans text-sauna-text-muted text-sm">
-          Build Documents and Guides &mdash; Coming Soon
-        </p>
-      </section>
-
-      <NewsletterSignup />
       <SaunaFooter socialLinks={socialLinks} />
     </main>
   )

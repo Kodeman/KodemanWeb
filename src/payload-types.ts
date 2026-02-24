@@ -74,6 +74,7 @@ export interface Config {
     pages: Page;
     authors: Author;
     categories: Category;
+    comments: Comment;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -88,6 +89,7 @@ export interface Config {
     pages: PagesSelect<false> | PagesSelect<true>;
     authors: AuthorsSelect<false> | AuthorsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
+    comments: CommentsSelect<false> | CommentsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -239,6 +241,7 @@ export interface Post {
   status?: ('draft' | 'published') | null;
   publishedDate?: string | null;
   featured?: boolean | null;
+  likeCount?: number | null;
   seo?: {
     title?: string | null;
     description?: string | null;
@@ -397,6 +400,20 @@ export interface Page {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "comments".
+ */
+export interface Comment {
+  id: number;
+  post: number | Post;
+  authorName: string;
+  authorEmail?: string | null;
+  content: string;
+  status?: ('pending' | 'approved' | 'rejected') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -446,6 +463,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'categories';
         value: number | Category;
+      } | null)
+    | ({
+        relationTo: 'comments';
+        value: number | Comment;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -587,6 +608,7 @@ export interface PostsSelect<T extends boolean = true> {
   status?: T;
   publishedDate?: T;
   featured?: T;
+  likeCount?: T;
   seo?:
     | T
     | {
@@ -722,6 +744,19 @@ export interface CategoriesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "comments_select".
+ */
+export interface CommentsSelect<T extends boolean = true> {
+  post?: T;
+  authorName?: T;
+  authorEmail?: T;
+  content?: T;
+  status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -812,6 +847,67 @@ export interface SaunaBuildSetting {
   id: number;
   tagline?: string | null;
   heroHeading?: string | null;
+  /**
+   * Tagline displayed under the hero title (e.g. "ONE BOARD AT A TIME")
+   */
+  heroTagline?: string | null;
+  buildingSection?: {
+    heading?: string | null;
+    content?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+  };
+  communitySection?: {
+    heading?: string | null;
+    content?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+  };
+  inspirationSection?: {
+    heading?: string | null;
+    content?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+  };
+  /**
+   * Legacy field — use buildingSection.content instead
+   */
   buildingSectionText?: {
     root: {
       type: string;
@@ -827,6 +923,9 @@ export interface SaunaBuildSetting {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Legacy field — use communitySection.content instead
+   */
   communitySectionText?: {
     root: {
       type: string;
@@ -842,6 +941,9 @@ export interface SaunaBuildSetting {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Legacy field — use inspirationSection.content instead
+   */
   inspirationSectionText?: {
     root: {
       type: string;
@@ -919,6 +1021,25 @@ export interface PortfolioSettingsSelect<T extends boolean = true> {
 export interface SaunaBuildSettingsSelect<T extends boolean = true> {
   tagline?: T;
   heroHeading?: T;
+  heroTagline?: T;
+  buildingSection?:
+    | T
+    | {
+        heading?: T;
+        content?: T;
+      };
+  communitySection?:
+    | T
+    | {
+        heading?: T;
+        content?: T;
+      };
+  inspirationSection?:
+    | T
+    | {
+        heading?: T;
+        content?: T;
+      };
   buildingSectionText?: T;
   communitySectionText?: T;
   inspirationSectionText?: T;

@@ -3,7 +3,7 @@ import { getPayloadClient } from '@/lib/payload'
 export async function GET() {
   const baseUrl = 'https://thesaunabuild.com'
 
-  const staticPages = ['/', '/posts', '/community', '/contact']
+  const staticPages = ['/', '/posts', '/connect', '/follow']
 
   let postUrls: string[] = []
   let categoryUrls: string[] = []
