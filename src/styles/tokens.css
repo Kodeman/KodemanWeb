@@ -1,0 +1,53 @@
+/* ═══════════════════════════════════════════════════════════
+   Design Tokens — "The Grain with Blueprint DNA"
+   Single source of truth for the kochaver.com design system.
+   Every component references these tokens — never hardcode.
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Grain Foundation ── */
+  --color-parchment:    #E8E0D0;
+  --color-cream:        #F0EADE;
+  --color-ink:          #1C1814;
+  --color-ink-soft:     #302920;
+  --color-walnut:       #6D5840;
+  --color-umber:        #907856;
+  --color-rule:         #D4C9B8;
+  --color-rule-light:   #DED5C6;
+
+  /* ── Blueprint Accent — use sparingly ── */
+  --color-steel:        #4A7C9B;
+  --color-steel-muted:  #6A94AD;
+  --color-steel-faint:  rgba(74, 124, 155, 0.08);
+  --color-steel-rule:   rgba(74, 124, 155, 0.15);
+  --color-gridline:     rgba(74, 124, 155, 0.05);
+
+  /* ── Typography — values injected by next/font via CSS variable classes on <html> ── */
+  /* --font-display: Libre Baskerville  (set by next/font) */
+  /* --font-body:    Crimson Pro         (set by next/font) */
+  /* --font-ui:      Instrument Sans     (set by next/font) */
+  /* --font-mono:    JetBrains Mono      (set by next/font) */
+  /* --font-data:    Archivo             (set by next/font) */
+
+  /* ── Spacing ── */
+  --space-xs:    8px;
+  --space-sm:    16px;
+  --space-md:    24px;
+  --space-lg:    32px;
+  --space-xl:    48px;
+  --space-2xl:   64px;
+  --space-3xl:   80px;
+  --space-4xl:   100px;
+
+  --max-width:       1080px;
+  --max-width-prose: 640px;
+  --gutter:          48px;
+  --gutter-mobile:   24px;
+
+  /* ── Motion ── */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.45, 0, 0.15, 1);
+  --duration-fast:   0.3s;
+  --duration-normal: 0.4s;
+  --duration-slow:   0.7s;
+}
