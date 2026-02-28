@@ -31,7 +31,7 @@ const PROJECTS = [
     sortOrder: 2,
     tags: [{ tag: 'AI Tooling' }, { tag: 'Workflow Design' }],
     shortDescription:
-      'AI-powered tooling built to solve real workflow problems — exploring how automation can augment daily work without adding complexity.',
+      'AI-powered tooling for design workflows — built to solve real problems, not add new ones. Part of an ongoing exploration into how AI can augment daily work without getting in the way.',
     description: richText(
       paragraph(
         text(

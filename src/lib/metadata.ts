@@ -124,8 +124,8 @@ export function personJsonLd() {
     jobTitle: 'Artificial Integration',
     description: PORTFOLIO_DESCRIPTION,
     sameAs: [
-      'https://github.com/kodykochaver',
-      'https://linkedin.com/in/kodykochaver',
+      'https://github.com/Kodeman',
+      'https://www.linkedin.com/in/kkochaver/',
     ],
   }
 }

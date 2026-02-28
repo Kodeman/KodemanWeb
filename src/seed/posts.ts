@@ -536,7 +536,7 @@ const POSTS: PostData[] = [
     category: 'recovery',
     featured: true,
     excerpt:
-      'Six months sober. If you\'d told me a year ago that I would be sitting here, reflecting on this milestone, I probably wouldn\'t have believed you. I had hit rock bottom and almost lost everything I love.',
+      'Six months sober. If you\'d told me a year ago I\'d be here, I wouldn\'t have believed you. This is the story behind the project — and behind the recovery.',
     tags: [
       { tag: 'recovery' },
       { tag: 'sobriety' },
@@ -573,7 +573,7 @@ const POSTS: PostData[] = [
     category: 'recovery',
     featured: true,
     excerpt:
-      'In times of uncertainty, I\'ve found it helpful to pause, sit with my thoughts, and revisit my core intentions. It doesn\'t solve everything, but it gives me a place to stand.',
+      'When the ground shifts — at work, in recovery, in a build — intention is the thing that keeps you standing.',
     tags: [
       { tag: 'recovery' },
       { tag: 'intention' },
@@ -610,7 +610,7 @@ const POSTS: PostData[] = [
     category: 'design',
     featured: true,
     excerpt:
-      'The initial momentum was exhilarating. I finalized our plans, pinpointed what seemed like the perfect location in our backyard, and started the permitting process.',
+      'A zoning denial that turned out to be the best thing that happened to this project.',
     tags: [
       { tag: 'setbacks' },
       { tag: 'zoning' },
@@ -629,7 +629,7 @@ const POSTS: PostData[] = [
     category: 'recovery',
     featured: true,
     excerpt:
-      'The foundation is down. What once was a set of empty holes is now filled with concrete, level and square and ready to hold something real.',
+      'The foundation is poured. What it taught me about patience, mistakes, and doing things the hard way on purpose.',
     tags: [
       { tag: 'foundation' },
       { tag: 'construction' },

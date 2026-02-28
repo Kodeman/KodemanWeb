@@ -16,7 +16,7 @@ const fallbackSettings = {
   tagline: 'Artificial Integration',
   heroHeading: 'I bring complex systems together and make them simple.',
   heroSubtext:
-    'Helping people and organizations integrate AI into real life — with intention, patience, and a focus on what actually lasts.',
+    'I\'ve spent a decade making complex systems disappear behind simple experiences. Now I\'m applying that same thinking to AI — helping people and organizations integrate it into real life with intention, not just ambition.',
   aboutText: null,
   quoteText:
     'The best integration is invisible. When it works, people don\'t notice the technology. They just notice that things work.',
@@ -24,29 +24,29 @@ const fallbackSettings = {
     {
       number: '01',
       title: 'Vision Before Tools',
-      text: 'Technology should serve a clear purpose. I start every engagement by understanding the end state — then work backward to find the simplest path there.',
+      text: 'Start with what the experience should feel like for the person on the other end. The technology follows. When it works, you don\'t notice the tech at all — you just notice that things work.',
     },
     {
       number: '02',
       title: 'Enable, Don\'t Take Over',
-      text: 'The best systems make people more capable, not more dependent. I build tools that amplify human judgment instead of replacing it.',
+      text: 'The best tools don\'t replace the work — they help you do the work better. A good jig doesn\'t cut the board for you. It just makes sure your cut lands true. AI should make the path clearer, not walk it for you.',
     },
     {
       number: '03',
       title: 'Build It to Last',
-      text: 'Quick wins are easy. I focus on architecture and decisions that compound over time — systems that get better the longer they run.',
+      text: 'Patience over hype. Process over shortcuts. Something that holds together when life gets hard — not just something that demos well today. Good builds are made the same way good lives are: one intentional step at a time.',
     },
   ],
   socialLinks: [
     {
       label: 'LinkedIn',
-      handle: '/in/kodykochaver',
-      url: 'https://linkedin.com/in/kodykochaver',
+      handle: 'kkochaver',
+      url: 'https://www.linkedin.com/in/kkochaver/',
     },
     {
       label: 'GitHub',
-      handle: 'Coming soon',
-      url: '#',
+      handle: 'Kodeman',
+      url: 'https://github.com/Kodeman',
     },
     {
       label: 'Blog',

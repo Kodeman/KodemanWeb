@@ -9,24 +9,26 @@ export async function seedGlobals(payload: Payload) {
       tagline: 'Artificial Integration',
       heroHeading: 'I bring complex systems together and make them simple.',
       heroSubtext:
-        'Helping people and organizations integrate AI into real life — with intention, patience, and a focus on what actually lasts.',
+        'I\'ve spent a decade making complex systems disappear behind simple experiences. Now I\'m applying that same thinking to AI — helping people and organizations integrate it into real life with intention, not just ambition.',
       aboutText: richText(
         paragraph(
           text(
-            'I have spent over a decade working at the intersection of technology and people — first as a systems integrator, then as a leader helping organizations adopt new tools without losing sight of what matters. At ',
+            'I\'ve spent over a decade integrating technologies that weren\'t designed to work together — AV systems, enterprise platforms, operational workflows that look clean on paper but fall apart the moment real people start using them. At ',
           ),
           bold('Jydo'),
-          text(', '),
-          bold('Blacktee'),
-          text(', and '),
-          bold('Avidex'),
           text(
-            ', I built teams and systems that bridged the gap between complex technology and the humans who use it.',
+            ', I made managing thousands of conference room devices simple — turning a complex operational challenge into an intuitive experience. At ',
           ),
+          bold('Blacktee'),
+          text(
+            ', I recognized that the internal tools we built to simplify our own delivery could solve the same problem for others. At ',
+          ),
+          bold('Avidex'),
+          text(', I made complex enterprise AV systems simple to use and manage.'),
         ),
         paragraph(
           text(
-            'Now I focus on AI integration — helping individuals and organizations bring artificial intelligence into their workflows with clarity, intention, and a deep respect for the people involved. I believe the best technology disappears into the background, making life simpler rather than more complex.',
+            'Now I\'m focused on what I think is the most important integration challenge of our time: weaving AI into daily life and work so it makes people more capable — not more dependent.',
           ),
         ),
       ),
@@ -36,22 +38,22 @@ export async function seedGlobals(payload: Payload) {
         {
           number: '01',
           title: 'Vision Before Tools',
-          text: 'Technology should serve a clear purpose. Before choosing a tool or platform, I help define what success looks like — for the people using it, not just the organization deploying it. Strategy first, stack second.',
+          text: 'Start with what the experience should feel like for the person on the other end. The technology follows. When it works, you don\'t notice the tech at all — you just notice that things work.',
         },
         {
           number: '02',
           title: 'Enable Don\'t Take Over',
-          text: 'The best systems make people more capable, not more dependent. I design integrations that empower users to do their best work — with AI handling the repetitive and complex, so humans can focus on judgment, creativity, and connection.',
+          text: 'The best tools don\'t replace the work — they help you do the work better. A good jig doesn\'t cut the board for you. It just makes sure your cut lands true. AI should make the path clearer, not walk it for you.',
         },
         {
           number: '03',
           title: 'Build It to Last',
-          text: 'I don\'t build for demos. I build for the long haul. That means clean architecture, clear documentation, and systems that can evolve as needs change. Sustainability over spectacle.',
+          text: 'Patience over hype. Process over shortcuts. Something that holds together when life gets hard — not just something that demos well today. Good builds are made the same way good lives are: one intentional step at a time.',
         },
       ],
       socialLinks: [
-        { label: 'LinkedIn', handle: 'kodykochaver', url: 'https://linkedin.com/in/kodykochaver' },
-        { label: 'GitHub', handle: 'kodykochaver', url: 'https://github.com/kodykochaver' },
+        { label: 'LinkedIn', handle: 'kkochaver', url: 'https://www.linkedin.com/in/kkochaver/' },
+        { label: 'GitHub', handle: 'Kodeman', url: 'https://github.com/Kodeman' },
         { label: 'Blog', handle: 'thesaunabuild.com', url: 'https://thesaunabuild.com' },
         { label: 'Email', handle: 'kody@kochaver.com', url: 'mailto:kody@kochaver.com' },
       ],
