@@ -177,7 +177,7 @@ export default async function PortfolioHomePage() {
         excerpt: doc.excerpt || '',
         href:
           doc.site === 'sauna-build'
-            ? `/sauna-build/${doc.slug}`
+            ? `https://thesaunabuild.com/posts/${doc.slug}`
             : doc.slug
               ? `/portfolio/${doc.slug}`
               : '#',
