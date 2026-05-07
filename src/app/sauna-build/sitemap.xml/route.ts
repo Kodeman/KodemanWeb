@@ -3,6 +3,8 @@ import { getPayloadClient } from '@/lib/payload'
 export async function GET() {
   const baseUrl = 'https://thesaunabuild.com'
 
+  // Canonical pages only. /community and /contact are 301 redirects to
+  // /connect and /follow respectively, so they intentionally don't appear here.
   const staticPages = ['/', '/posts', '/connect', '/follow']
 
   let postUrls: string[] = []
@@ -32,6 +34,7 @@ export async function GET() {
 
     const categories = await payload.find({
       collection: 'categories',
+      where: { site: { equals: 'sauna-build' } },
       limit: 100,
       depth: 0,
     })

@@ -104,9 +104,7 @@ export default async function SaunaBuildPostPage({ params }: PostPageProps) {
   const relatedPosts = categoryId ? await getRelatedPosts(categoryId, post.id) : []
   const author = typeof post.author === 'object' ? post.author : null
 
-  const readingTime = post.content
-    ? calculateReadingTime(JSON.stringify(post.content))
-    : null
+  const readingTime = post.content ? calculateReadingTime(post.content) : null
 
   let settings: any = null
   try {
@@ -230,7 +228,7 @@ export default async function SaunaBuildPostPage({ params }: PostPageProps) {
                     }
                     readingTime={
                       related.content
-                        ? calculateReadingTime(JSON.stringify(related.content))
+                        ? calculateReadingTime(related.content)
                         : undefined
                     }
                     featuredImageUrl={

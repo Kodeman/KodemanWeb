@@ -152,9 +152,7 @@ export default async function SaunaBuildHomePage() {
                         }
                         readingTime={
                           post.content
-                            ? calculateReadingTime(
-                                JSON.stringify(post.content),
-                              )
+                            ? calculateReadingTime(post.content)
                             : undefined
                         }
                         featuredImageUrl={

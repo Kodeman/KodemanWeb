@@ -20,6 +20,26 @@ const SAUNA_DESCRIPTION =
 // Metadata generators
 // ---------------------------------------------------------------------------
 
+function resolveOgTitle(
+  overrideTitle: Metadata['title'],
+  baseTitle: string,
+  template: string,
+): string {
+  if (typeof overrideTitle === 'string') {
+    return template.replace('%s', overrideTitle)
+  }
+  return baseTitle
+}
+
+function resolveOgUrl(
+  baseUrl: string,
+  canonical: string | undefined,
+): string {
+  if (!canonical || canonical === '/') return baseUrl
+  if (canonical.startsWith('http')) return canonical
+  return `${baseUrl}${canonical.startsWith('/') ? canonical : `/${canonical}`}`
+}
+
 export function generatePortfolioMetadata(overrides: Metadata = {}): Metadata {
   const title = overrides.title ?? {
     default: PORTFOLIO_TITLE,
@@ -27,29 +47,33 @@ export function generatePortfolioMetadata(overrides: Metadata = {}): Metadata {
   }
   const description =
     (overrides.description as string | undefined) ?? PORTFOLIO_DESCRIPTION
+  const canonical = overrides.alternates?.canonical as string | undefined
+  const ogTitle = resolveOgTitle(
+    overrides.title,
+    PORTFOLIO_TITLE,
+    '%s \u2014 Kody Kochaver',
+  )
+  const ogUrl = resolveOgUrl(PORTFOLIO_URL, canonical)
 
   return {
     title,
     description,
     metadataBase: new URL(PORTFOLIO_URL),
-    alternates: { canonical: overrides.alternates?.canonical ?? '/' },
+    alternates: { canonical: canonical ?? '/' },
     openGraph: {
-      title: PORTFOLIO_TITLE,
+      title: ogTitle,
       description,
-      url: PORTFOLIO_URL,
+      url: ogUrl,
       siteName: 'Kody Kochaver',
       type: 'website',
       ...overrides.openGraph,
     },
     twitter: {
       card: 'summary_large_image',
-      title: PORTFOLIO_TITLE,
+      title: ogTitle,
       description,
       ...overrides.twitter,
     },
-    ...overrides,
-    // Re-apply structured fields so spread doesn't clobber them
-    ...(overrides.title ? { title } : {}),
   }
 }
 
@@ -60,42 +84,49 @@ export function generateSaunaMetadata(overrides: Metadata = {}): Metadata {
   }
   const description =
     (overrides.description as string | undefined) ?? SAUNA_DESCRIPTION
+  const canonical = overrides.alternates?.canonical as string | undefined
+  const ogTitle = resolveOgTitle(
+    overrides.title,
+    SAUNA_TITLE,
+    '%s \u2014 The Sauna Build',
+  )
+  const ogUrl = resolveOgUrl(SAUNA_URL, canonical)
 
   return {
     title,
     description,
     metadataBase: new URL(SAUNA_URL),
-    alternates: { canonical: overrides.alternates?.canonical ?? '/' },
+    alternates: { canonical: canonical ?? '/' },
     openGraph: {
-      title: SAUNA_TITLE,
+      title: ogTitle,
       description,
-      url: SAUNA_URL,
+      url: ogUrl,
       siteName: 'The Sauna Build',
       type: 'website',
       ...overrides.openGraph,
     },
     twitter: {
       card: 'summary_large_image',
-      title: SAUNA_TITLE,
+      title: ogTitle,
       description,
       ...overrides.twitter,
     },
-    ...overrides,
-    ...(overrides.title ? { title } : {}),
   }
 }
 
 export function generatePostMetadata(post: Post): Metadata {
   const description = post.excerpt ? post.excerpt.slice(0, 160) : SAUNA_DESCRIPTION
   const image = resolveImageUrl(post.featuredImage)
+  // Bare post title \u2014 the layout's template ("%s \u2014 The Sauna Build") adds the suffix.
+  const ogTitle = `${post.title} \u2014 The Sauna Build`
 
   return {
-    title: `${post.title} \u2014 The Sauna Build`,
+    title: post.title,
     description,
     metadataBase: new URL(SAUNA_URL),
     alternates: { canonical: `/posts/${post.slug}` },
     openGraph: {
-      title: `${post.title} \u2014 The Sauna Build`,
+      title: ogTitle,
       description,
       url: `${SAUNA_URL}/posts/${post.slug}`,
       siteName: 'The Sauna Build',
@@ -104,7 +135,7 @@ export function generatePostMetadata(post: Post): Metadata {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${post.title} \u2014 The Sauna Build`,
+      title: ogTitle,
       description,
       ...(image ? { images: [image] } : {}),
     },

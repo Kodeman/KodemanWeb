@@ -92,9 +92,7 @@ export default async function SaunaBuildPostsPage({ searchParams }: PostsPagePro
                           : undefined
                       }
                       readingTime={
-                        post.content
-                          ? calculateReadingTime(JSON.stringify(post.content))
-                          : undefined
+                        post.content ? calculateReadingTime(post.content) : undefined
                       }
                       featuredImageUrl={
                         typeof post.featuredImage === 'object'
