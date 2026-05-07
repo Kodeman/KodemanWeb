@@ -22,6 +22,7 @@ export function ContactForm({ site = 'sauna-build' }: ContactFormProps) {
       lastName: formData.get('lastName') as string,
       email: formData.get('email') as string,
       message: formData.get('message') as string,
+      site,
     }
 
     try {
