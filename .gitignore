@@ -31,6 +31,10 @@ yarn-error.log*
 # local env files
 .env*.local
 
+# MCP client config (contains the Payload MCP API key — generated post-deploy
+# in admin → MCP → API Keys → Create New). Never commit.
+.mcp.json
+
 # vercel
 .vercel
 

@@ -1,11 +1,15 @@
 import type { CollectionConfig } from 'payload'
 import { formatSlug } from '../hooks/formatSlug'
+import { mcpSafetyHook } from './Posts/hooks/mcpSafetyHook'
 
 export const Posts: CollectionConfig = {
   slug: 'posts',
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'site', 'category', 'status', 'publishedDate'],
+  },
+  hooks: {
+    beforeChange: [mcpSafetyHook],
   },
   access: {
     read: () => true,

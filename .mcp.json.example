@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "kochaver-cms": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://kochaver.com/api/mcp",
+        "--header",
+        "Authorization: Bearer ${MCP_API_KEY}",
+        "--header",
+        "Content-Type: application/json"
+      ],
+      "env": {
+        "MCP_API_KEY": "REPLACE_WITH_KEY_FROM_ADMIN"
+      }
+    }
+  }
+}

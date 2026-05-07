@@ -1,4 +1,5 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { mcpPlugin } from '@payloadcms/plugin-mcp'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import path from 'path'
@@ -47,6 +48,27 @@ export default buildConfig({
         media: true,
       },
       token: process.env.BLOB_READ_WRITE_TOKEN || '',
+    }),
+    mcpPlugin({
+      collections: {
+        posts: {
+          enabled: { create: true, find: true, update: true, delete: false },
+          description:
+            'Blog posts and writing for kochaver.com and thesaunabuild.com. New posts always land as drafts (mcpSafetyHook).',
+        },
+        projects: {
+          enabled: { create: true, find: true, update: true, delete: false },
+          description: 'Portfolio projects on kochaver.com.',
+        },
+        categories: {
+          enabled: { find: true },
+          description: 'Read-only category list (Recovery, Design, Sauna, AI Integration, Building).',
+        },
+        media: {
+          enabled: { create: true, find: true },
+          description: 'Image uploads and media library, served via Vercel Blob.',
+        },
+      },
     }),
   ],
 })
