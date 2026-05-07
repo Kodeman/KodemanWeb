@@ -18,23 +18,28 @@
   --color-portfolio-status-active: #4C854C;
   --color-portfolio-status-growing: #B77934;
 
-  /* Sauna Build — New palette */
-  --color-sauna-teal: #5B9EA6;
-  --color-sauna-teal-bright: #3BBCB3;
-  --color-sauna-blue-mist: #8FADB8;
-  --color-sauna-mauve: #9E7B8E;
-  --color-sauna-rose: #B07090;
-  --color-sauna-charcoal: #3A3A3A;
-  --color-sauna-dark: #4A4A4A;
+  /* Sauna Build — PRD §6 warm cream + amber palette
+     (Token names retained from prior teal/mauve redesign for backward
+     compatibility; values remapped to PRD spec.) */
+  --color-sauna-teal: #C17F3E;          /* PRD accent */
+  --color-sauna-teal-bright: #A86B2F;   /* PRD accent-hover */
+  --color-sauna-charcoal: #2C2416;      /* PRD text */
+  --color-sauna-dark: #2C2416;          /* PRD dark bg */
   --color-sauna-white: #FFFFFF;
-  --color-sauna-off-white: #F8F8F8;
-  --color-sauna-light-gray: #E8E8E8;
-  --color-sauna-medium-gray: #808080;
+  --color-sauna-off-white: #FAF6F0;     /* PRD warm cream bg */
+  --color-sauna-light-gray: #E8DDC9;    /* warm cream divider */
+  --color-sauna-medium-gray: #8A7E6E;   /* PRD text-muted */
+
+  /* Sauna additional PRD §6 tokens */
+  --color-sauna-text-secondary: #4A3D2E;
+  --color-sauna-recovery: #6B8F71;        /* sage green — Recovery category */
+  --color-sauna-design: #B77934;          /* amber — Design category */
+  --color-sauna-category-sauna: #8B6F4E;  /* warm brown — Sauna category */
 
   /* Fonts — CSS variables set by next/font in layout.tsx */
   --font-instrument: var(--font-instrument-serif), serif;
   --font-dm-serif: var(--font-dm-serif-display), serif;
-  --font-sauna-display: "Avenir Next", "Avenir", var(--font-nunito), 'Nunito', sans-serif;
+  --font-sauna-display: var(--font-dm-serif-display), serif;
   --font-sans: var(--font-source-sans), 'Source Sans 3', sans-serif;
   --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
 
@@ -73,4 +78,108 @@
   to {
     opacity: 1;
   }
+}
+
+/* ---------------------------------------------------------------------------
+ * Rich text content styles (PRD §5 prose for sauna posts, §11 for portfolio)
+ * Targets descendants of .richtext-{site} containers so Lexical-rendered HTML
+ * gets typographic styling without the @tailwindcss/typography plugin.
+ * --------------------------------------------------------------------------- */
+
+.richtext-portfolio,
+.richtext-sauna {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+.richtext-portfolio { color: var(--color-portfolio-text-secondary); }
+.richtext-sauna { color: var(--color-sauna-text-secondary); line-height: 1.85; }
+
+.richtext-portfolio :where(h1, h2, h3, h4) {
+  font-family: var(--font-instrument);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--color-portfolio-text);
+  line-height: 1.2;
+}
+.richtext-sauna :where(h1, h2, h3, h4) {
+  font-family: var(--font-sauna-display);
+  font-weight: 400;
+  color: var(--color-sauna-charcoal);
+  line-height: 1.25;
+}
+
+.richtext-portfolio :where(h2),
+.richtext-sauna :where(h2) {
+  font-size: 1.875rem;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+.richtext-portfolio :where(h3),
+.richtext-sauna :where(h3) {
+  font-size: 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+.richtext-portfolio :where(h4),
+.richtext-sauna :where(h4) {
+  font-size: 1.25rem;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.richtext-portfolio :where(p),
+.richtext-sauna :where(p) {
+  font-size: 1.05rem;
+  margin-bottom: 1.25rem;
+}
+
+.richtext-portfolio :where(strong) { color: var(--color-portfolio-text); font-weight: 500; }
+.richtext-sauna :where(strong) { color: var(--color-sauna-charcoal); font-weight: 500; }
+
+.richtext-portfolio :where(a) { color: var(--color-portfolio-accent); text-underline-offset: 4px; }
+.richtext-sauna :where(a) { color: var(--color-sauna-teal); text-underline-offset: 4px; }
+.richtext-portfolio :where(a):hover,
+.richtext-sauna :where(a):hover { text-decoration: underline; }
+
+.richtext-portfolio :where(blockquote),
+.richtext-sauna :where(blockquote) {
+  font-style: italic;
+  border-left: 3px solid var(--color-portfolio-accent);
+  padding-left: 1.25rem;
+  margin: 1.75rem 0;
+}
+.richtext-sauna :where(blockquote) { border-left-color: var(--color-sauna-teal); }
+
+.richtext-portfolio :where(ul, ol),
+.richtext-sauna :where(ul, ol) {
+  margin: 1rem 0 1.5rem;
+  padding-left: 1.5rem;
+}
+.richtext-portfolio :where(ul) { list-style: disc; }
+.richtext-sauna :where(ul) { list-style: disc; }
+.richtext-portfolio :where(ol),
+.richtext-sauna :where(ol) { list-style: decimal; }
+
+.richtext-portfolio :where(li),
+.richtext-sauna :where(li) {
+  margin-bottom: 0.5rem;
+}
+
+.richtext-portfolio :where(code),
+.richtext-sauna :where(code) {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--color-portfolio-accent-light);
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+}
+
+.richtext-portfolio :where(img),
+.richtext-sauna :where(img) {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin: 2rem 0;
 }

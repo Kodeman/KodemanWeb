@@ -13,24 +13,8 @@ export function RichText({ content, site = 'portfolio', className }: RichTextPro
   return (
     <div
       className={cn(
-        'prose max-w-none',
-        site === 'portfolio' && [
-          'prose-headings:font-instrument prose-headings:tracking-[-0.02em]',
-          'prose-p:font-sans prose-p:font-light prose-p:text-[1.05rem] prose-p:leading-[1.8]',
-          'prose-p:text-portfolio-text-secondary',
-          'prose-strong:font-medium prose-strong:text-portfolio-text',
-          'prose-a:text-portfolio-accent prose-a:underline-offset-4',
-          'prose-blockquote:border-l-portfolio-accent prose-blockquote:italic',
-        ],
-        site === 'sauna-build' && [
-          'prose-headings:font-sauna-display',
-          'prose-p:font-sans prose-p:text-[1.05rem] prose-p:leading-[1.85]',
-          'prose-p:text-sauna-dark',
-          'prose-strong:font-medium prose-strong:text-sauna-charcoal',
-          'prose-a:text-sauna-teal prose-a:underline-offset-4',
-          'prose-blockquote:border-l-sauna-teal prose-blockquote:italic',
-          'prose-li:text-sauna-dark',
-        ],
+        site === 'portfolio' ? 'richtext-portfolio' : 'richtext-sauna',
+        'max-w-none',
         className,
       )}
     >
