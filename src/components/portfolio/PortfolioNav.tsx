@@ -1,18 +1,21 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 
 const navLinks = [
-  { label: 'Philosophy', href: '#philosophy' },
-  { label: 'Work', href: '#work' },
-  { label: 'Writing', href: '#writing' },
-  { label: 'Connect', href: '#connect' },
+  { label: 'Philosophy', href: '/#philosophy', anchor: 'philosophy' },
+  { label: 'Work', href: '/#work', anchor: 'work' },
+  { label: 'Writing', href: '/#writing', anchor: 'writing' },
+  { label: 'Connect', href: '/#connect', anchor: 'connect' },
 ]
 
 export function PortfolioNav() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const pathname = usePathname()
+  const onHome = pathname === '/' || pathname === '/portfolio'
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,15 +37,26 @@ export function PortfolioNav() {
   }, [mobileOpen])
 
   const handleNavClick = useCallback(
-    (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-      e.preventDefault()
+    (e: React.MouseEvent<HTMLAnchorElement>, anchor: string) => {
       setMobileOpen(false)
-      const target = document.querySelector(href)
+      if (!onHome) return
+      const target = document.getElementById(anchor)
       if (target) {
+        e.preventDefault()
         target.scrollIntoView({ behavior: 'smooth' })
       }
     },
-    [],
+    [onHome],
+  )
+
+  const handleBrandClick = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>) => {
+      setMobileOpen(false)
+      if (!onHome) return
+      e.preventDefault()
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    },
+    [onHome],
   )
 
   return (
@@ -57,11 +71,8 @@ export function PortfolioNav() {
       >
         <div className="max-w-[900px] mx-auto px-6 flex items-center justify-between h-16">
           <a
-            href="#"
-            onClick={(e) => {
-              e.preventDefault()
-              window.scrollTo({ top: 0, behavior: 'smooth' })
-            }}
+            href="/"
+            onClick={handleBrandClick}
             className={cn(
               'font-instrument text-lg tracking-[-0.01em] transition-colors duration-300',
               scrolled ? 'text-portfolio-text' : 'text-portfolio-text-on-dark',
@@ -76,7 +87,7 @@ export function PortfolioNav() {
               <a
                 key={link.href}
                 href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
+                onClick={(e) => handleNavClick(e, link.anchor)}
                 className={cn(
                   'font-sans text-xs uppercase tracking-wide transition-colors duration-300 hover:text-portfolio-accent',
                   scrolled
@@ -149,7 +160,7 @@ export function PortfolioNav() {
               <a
                 key={link.href}
                 href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
+                onClick={(e) => handleNavClick(e, link.anchor)}
                 className="font-sans text-sm uppercase tracking-wide text-portfolio-text-secondary hover:text-portfolio-accent transition-colors duration-300"
               >
                 {link.label}

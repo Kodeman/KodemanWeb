@@ -11,12 +11,12 @@ import { WritingSection } from '@/components/portfolio/WritingSection'
 import { ConnectSection } from '@/components/portfolio/ConnectSection'
 import { PortfolioFooter } from '@/components/portfolio/PortfolioFooter'
 
-// Fallback data when Payload is not connected
+// Fallback data when Payload is not connected (PRD §11.4)
 const fallbackSettings = {
   tagline: 'Artificial Integration',
   heroHeading: 'I bring complex systems together and make them simple.',
   heroSubtext:
-    'I\'ve spent a decade making complex systems disappear behind simple experiences. Now I\'m applying that same thinking to AI — helping people and organizations integrate it into real life with intention, not just ambition.',
+    'Helping people and organizations integrate AI into real life — with intention, patience, and a focus on what actually lasts.',
   aboutText: null,
   quoteText:
     'The best integration is invisible. When it works, people don\'t notice the technology. They just notice that things work.',
@@ -24,29 +24,29 @@ const fallbackSettings = {
     {
       number: '01',
       title: 'Vision Before Tools',
-      text: 'Start with what the experience should feel like for the person on the other end. The technology follows. When it works, you don\'t notice the tech at all — you just notice that things work.',
+      text: 'Start with what the experience should feel like. The technology follows. When it works, you don\'t notice the tech at all — you just notice that things work.',
     },
     {
       number: '02',
       title: 'Enable, Don\'t Take Over',
-      text: 'The best tools don\'t replace the work — they help you do the work better. A good jig doesn\'t cut the board for you. It just makes sure your cut lands true. AI should make the path clearer, not walk it for you.',
+      text: 'The best tools don\'t replace the work — they help you do the work better. AI should make the path clearer, not walk it for you.',
     },
     {
       number: '03',
       title: 'Build It to Last',
-      text: 'Patience over hype. Process over shortcuts. Something that holds together when life gets hard — not just something that demos well today. Good builds are made the same way good lives are: one intentional step at a time.',
+      text: 'Patience over hype. Process over shortcuts. Something that holds together when life gets hard — not just something that demos well today.',
     },
   ],
   socialLinks: [
     {
       label: 'LinkedIn',
-      handle: 'kkochaver',
-      url: 'https://www.linkedin.com/in/kkochaver/',
+      handle: '/in/kodykochaver',
+      url: 'https://linkedin.com/in/kodykochaver',
     },
     {
       label: 'GitHub',
-      handle: 'Kodeman',
-      url: 'https://github.com/Kodeman',
+      handle: 'Coming soon',
+      url: '#',
     },
     {
       label: 'Blog',
@@ -63,56 +63,49 @@ const fallbackSettings = {
 
 const fallbackProjects = [
   {
-    title: 'Jydo',
+    title: 'Family Agent',
     statusLabel: 'active',
     shortDescription:
-      'AI-powered agents for service businesses. Automating scheduling, follow-ups, and client communication without losing the personal touch.',
-    tags: ['AI Agents', 'SaaS', 'Automation'],
+      'A home AI system designed around a single principle: help my kids build good habits, not do their work for them. The hardest design decisions have nothing to do with the tech.',
+    tags: ['Agent Orchestration', 'MCP', 'Human-Centered AI'],
   },
   {
-    title: 'Blacktee',
-    statusLabel: 'growing',
+    title: 'Patina',
+    statusLabel: 'active',
     shortDescription:
-      'Creative studio and brand systems. Digital identity, design direction, and strategic creative for forward-thinking brands.',
-    tags: ['Branding', 'Creative', 'Design Systems'],
+      'AI-powered tooling built to solve real workflow problems — exploring how automation can augment daily work without adding complexity.',
+    tags: ['AI Tooling', 'Workflow Design'],
   },
   {
     title: 'The Sauna Build',
-    statusLabel: 'active',
+    statusLabel: 'growing',
     shortDescription:
-      'Documenting the process of building a backyard sauna from scratch — and the thinking behind every decision.',
-    tags: ['Content', 'Building', 'Documentation'],
-  },
-  {
-    title: 'This Portfolio',
-    statusLabel: 'active',
-    shortDescription:
-      'A multi-tenant platform running kochaver.com and thesaunabuild.com on shared infrastructure with Payload CMS.',
-    tags: ['Next.js', 'Payload CMS', 'Multi-tenant'],
+      'A DIY sauna project and community documenting the intersection of building with your hands and building a life in recovery. One board at a time.',
+    tags: ['Recovery', 'Community', 'thesaunabuild.com'],
   },
 ]
 
 const fallbackPosts = [
   {
     source: 'The Sauna Build',
-    title: 'Starting from the Foundation',
+    title: 'The Journey Behind The Sauna Build',
     excerpt:
-      'Every good build starts with understanding the ground you\'re working with. Here\'s how I approached the first phase.',
-    href: '/sauna-build',
-  },
-  {
-    source: 'LinkedIn',
-    title: 'Why AI Integration Matters More Than AI Itself',
-    excerpt:
-      'The companies winning with AI aren\'t the ones with the best models — they\'re the ones with the best integration.',
-    href: 'https://linkedin.com/in/kodykochaver',
+      'Six months sober. If you\'d told me a year ago that I would be sitting here, reflecting on this milestone, I probably wouldn\'t have believed you.',
+    href: 'https://thesaunabuild.com/posts/the-journey-behind-the-sauna-build',
   },
   {
     source: 'The Sauna Build',
-    title: 'Choosing the Right Wood',
+    title: 'Don\'t do it alone.',
     excerpt:
-      'Cedar, pine, or hemlock? The decision matters more than you think — and it\'s not just about aesthetics.',
-    href: '/sauna-build',
+      'Recovery isn\'t just about quitting something, it\'s about building something better in its place.',
+    href: 'https://thesaunabuild.com/posts/dont-do-it-alone',
+  },
+  {
+    source: 'The Sauna Build',
+    title: 'Setbacks: Crafting a better path forward.',
+    excerpt:
+      'The initial momentum was exhilarating. Then came the zoning permit denial.',
+    href: 'https://thesaunabuild.com/posts/setbacks-crafting-a-better-path-forward',
   },
 ]
 
