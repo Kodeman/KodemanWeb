@@ -76,7 +76,7 @@ export default async function WritingIndexPage() {
           doc.site === 'sauna-build'
             ? `https://thesaunabuild.com/posts/${doc.slug}`
             : doc.slug
-              ? `/portfolio/${doc.slug}`
+              ? `/writing/${doc.slug}`
               : '#',
         publishedDate: doc.publishedDate,
       }))

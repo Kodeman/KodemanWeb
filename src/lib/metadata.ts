@@ -142,6 +142,33 @@ export function generatePostMetadata(post: Post): Metadata {
   }
 }
 
+export function generatePortfolioPostMetadata(post: Post): Metadata {
+  const description = post.excerpt ? post.excerpt.slice(0, 160) : PORTFOLIO_DESCRIPTION
+  const image = resolveImageUrl(post.featuredImage)
+  const ogTitle = `${post.title} \u2014 Kody Kochaver`
+
+  return {
+    title: post.title,
+    description,
+    metadataBase: new URL(PORTFOLIO_URL),
+    alternates: { canonical: `/writing/${post.slug}` },
+    openGraph: {
+      title: ogTitle,
+      description,
+      url: `${PORTFOLIO_URL}/writing/${post.slug}`,
+      siteName: 'Kody Kochaver',
+      type: 'article',
+      ...(image ? { images: [image] } : {}),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: ogTitle,
+      description,
+      ...(image ? { images: [image] } : {}),
+    },
+  }
+}
+
 // ---------------------------------------------------------------------------
 // JSON-LD helpers
 // ---------------------------------------------------------------------------
@@ -197,6 +224,31 @@ export function blogPostingJsonLd(post: Post) {
       '@type': 'Organization',
       name: 'The Sauna Build',
       url: SAUNA_URL,
+    },
+  }
+}
+
+export function portfolioPostingJsonLd(post: Post) {
+  const image = resolveImageUrl(post.featuredImage)
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt ? post.excerpt.slice(0, 160) : undefined,
+    url: `${PORTFOLIO_URL}/writing/${post.slug}`,
+    ...(image ? { image } : {}),
+    ...(post.publishedDate ? { datePublished: post.publishedDate } : {}),
+    dateModified: post.updatedAt,
+    author: {
+      '@type': 'Person',
+      name: 'Kody Kochaver',
+      url: PORTFOLIO_URL,
+    },
+    publisher: {
+      '@type': 'Person',
+      name: 'Kody Kochaver',
+      url: PORTFOLIO_URL,
     },
   }
 }
