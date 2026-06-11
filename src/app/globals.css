@@ -36,17 +36,53 @@
   --color-sauna-design: #B77934;          /* amber — Design category */
   --color-sauna-category-sauna: #8B6F4E;  /* warm brown — Sauna category */
 
+  /* Journal — the kochaver.com redesign system (Round 2: Manifesto × Ledger).
+     Paper & ink ground, one rubric accent, green reserved for status. */
+  --color-journal-paper: #F6F1E5;
+  --color-journal-bright: #FCF9F2;
+  --color-journal-ink: #211B12;
+  --color-journal-ink-soft: #574B3A;
+  --color-journal-ink-faint: #8C7F6B;
+  --color-journal-rubric: #A8641F;
+  --color-journal-green: #4C854C;
+  --color-journal-line: rgba(33, 27, 18, 0.14);
+  --color-journal-line-strong: rgba(33, 27, 18, 0.55);
+
   /* Fonts — CSS variables set by next/font in layout.tsx */
   --font-instrument: var(--font-instrument-serif), serif;
   --font-dm-serif: var(--font-dm-serif-display), serif;
   --font-sauna-display: var(--font-dm-serif-display), serif;
   --font-sans: var(--font-source-sans), 'Source Sans 3', sans-serif;
   --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
+  --font-journal: var(--font-fraunces), serif;
+  --font-journal-sans: var(--font-instrument-sans), sans-serif;
 
   /* Animations */
   --animate-hero-fade-in: hero-fade-in 0.8s ease-out forwards;
   --animate-sauna-fade-up: sauna-fade-up 0.7s ease-out forwards;
   --animate-sauna-fade-in: sauna-fade-in 0.6s ease-out forwards;
+  --animate-status-pulse: status-pulse 3s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* Journal link — underline draws in from the left on hover (motion spec: HOVER) */
+.journal-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 0.3s ease;
+  padding-bottom: 2px;
+}
+.journal-link:hover {
+  background-size: 100% 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .journal-link { transition: none; }
 }
 
 @keyframes hero-fade-in {

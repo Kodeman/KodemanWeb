@@ -5,10 +5,11 @@ import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 
 const navLinks = [
-  { label: 'Philosophy', href: '/#philosophy', anchor: 'philosophy' },
-  { label: 'Work', href: '/#work', anchor: 'work' },
+  { label: 'Argument', href: '/#argument', anchor: 'argument' },
+  { label: 'Evidence', href: '/#evidence', anchor: 'evidence' },
+  { label: 'Practice', href: '/#practice', anchor: 'practice' },
   { label: 'Writing', href: '/#writing', anchor: 'writing' },
-  { label: 'Connect', href: '/#connect', anchor: 'connect' },
+  { label: 'Contact', href: '/#contact', anchor: 'contact' },
 ]
 
 export function PortfolioNav() {

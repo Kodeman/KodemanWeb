@@ -1,5 +1,13 @@
 import type { Metadata } from 'next'
-import { Instrument_Serif, Source_Sans_3, JetBrains_Mono, DM_Serif_Display, Nunito } from 'next/font/google'
+import {
+  Instrument_Serif,
+  Instrument_Sans,
+  Source_Sans_3,
+  JetBrains_Mono,
+  DM_Serif_Display,
+  Nunito,
+  Fraunces,
+} from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
 import './globals.css'
 
@@ -38,6 +46,22 @@ const nunito = Nunito({
   display: 'swap',
 })
 
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-fraunces',
+  display: 'swap',
+})
+
+const instrumentSans = Instrument_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-instrument-sans',
+  display: 'swap',
+})
+
 export const metadata: Metadata = {
   title: 'Kochaver Platform',
 }
@@ -46,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${sourceSans.variable} ${jetbrainsMono.variable} ${dmSerifDisplay.variable} ${nunito.variable}`}
+      className={`${instrumentSerif.variable} ${sourceSans.variable} ${jetbrainsMono.variable} ${dmSerifDisplay.variable} ${nunito.variable} ${fraunces.variable} ${instrumentSans.variable}`}
     >
       <body className="font-sans antialiased">
         {children}
