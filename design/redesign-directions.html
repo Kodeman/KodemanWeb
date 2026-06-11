@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kochaver.com — Four Directions · Studio Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..700&family=IBM+Plex+Mono:wght@300;400;500;600&family=Archivo:wght@400..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #100E0B;
+    --ink-2: #17140F;
+    --ink-3: #1F1A13;
+    --cream: #F4EFE4;
+    --cream-dim: #B9AE9A;
+    --cream-faint: #7E7464;
+    --amber: #C98A3D;
+    --amber-bright: #E0A45A;
+    --ember: #D4762E;
+    --green: #6B8F71;
+    --line: rgba(244, 239, 228, 0.10);
+    --line-soft: rgba(244, 239, 228, 0.06);
+    --display: 'Fraunces', serif;
+    --body: 'Instrument Sans', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: var(--body);
+    font-weight: 400;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* film grain over everything */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection { background: var(--amber); color: var(--ink); }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 48px; }
+  @media (max-width: 720px) { .wrap { padding: 0 24px; } }
+
+  /* ---------- sticky nav ---------- */
+  nav.deck-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(16, 14, 11, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  nav.deck-nav .inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 14px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  nav.deck-nav .brand {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--cream-dim);
+    white-space: nowrap;
+  }
+  nav.deck-nav .brand b { color: var(--amber); font-weight: 500; }
+  nav.deck-nav .links { display: flex; gap: 20px; flex-wrap: wrap; justify-content: flex-end; }
+  nav.deck-nav a {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--cream-faint);
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+  nav.deck-nav a:hover { color: var(--amber-bright); }
+  @media (max-width: 900px) { nav.deck-nav .links a.hide-sm { display: none; } }
+
+  /* ---------- cover ---------- */
+  header.cover {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    padding-top: 120px;
+    overflow: hidden;
+  }
+  header.cover::before {
+    content: '';
+    position: absolute;
+    top: -30%; right: -20%;
+    width: 70vw; height: 70vw;
+    background: radial-gradient(circle, rgba(201, 138, 61, 0.10) 0%, transparent 62%);
+    pointer-events: none;
+  }
+  .cover .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--amber);
+    margin-bottom: 36px;
+  }
+  .cover h1 {
+    font-family: var(--display);
+    font-optical-sizing: auto;
+    font-size: clamp(44px, 6.6vw, 88px);
+    font-weight: 380;
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+    max-width: 13ch;
+  }
+  .cover h1 em {
+    font-style: italic;
+    font-weight: 340;
+    color: var(--amber-bright);
+  }
+  .cover .sub {
+    margin-top: 36px;
+    max-width: 560px;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--cream-dim);
+  }
+  .cover .meta-row {
+    margin-top: 64px;
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+  .cover .meta-row div { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; }
+  .cover .meta-row .k { color: var(--cream-faint); display: block; margin-bottom: 6px; font-size: 9px; letter-spacing: 0.25em; }
+  .cover .meta-row .v { color: var(--cream); }
+
+  /* ---------- generic section chrome ---------- */
+  section { padding: 110px 0; position: relative; }
+  .sec-head { display: flex; align-items: baseline; gap: 28px; margin-bottom: 18px; }
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--amber);
+    flex-shrink: 0;
+  }
+  .sec-title {
+    font-family: var(--display);
+    font-size: clamp(30px, 3.6vw, 48px);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .sec-title em { font-style: italic; font-weight: 350; color: var(--amber-bright); }
+  .sec-intro { max-width: 640px; color: var(--cream-dim); font-size: 16.5px; margin-top: 18px; }
+  .rule { border: none; border-top: 1px solid var(--line); margin: 0; }
+
+  /* ---------- diagnosis ---------- */
+  .diag-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    margin-top: 64px;
+  }
+  @media (max-width: 880px) { .diag-grid { grid-template-columns: 1fr; } }
+  .diag-col h3 {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .diag-col.good h3 { color: var(--green); }
+  .diag-col.bad h3 { color: var(--ember); }
+  .diag-item { display: flex; gap: 18px; margin-bottom: 26px; }
+  .diag-item .n {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--cream-faint);
+    padding-top: 4px;
+    flex-shrink: 0;
+  }
+  .diag-item h4 { font-size: 16px; font-weight: 600; margin-bottom: 4px; letter-spacing: 0.01em; }
+  .diag-item p { font-size: 14.5px; color: var(--cream-dim); }
+
+  .principle {
+    margin-top: 80px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--amber);
+    background: var(--ink-2);
+    padding: 44px 48px;
+  }
+  .principle .tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.3em; color: var(--amber); margin-bottom: 18px; }
+  .principle p {
+    font-family: var(--display);
+    font-size: clamp(21px, 2.4vw, 29px);
+    font-weight: 380;
+    line-height: 1.4;
+  }
+  .principle p em { font-style: italic; color: var(--amber-bright); }
+  .principle .foot { font-family: var(--body); font-size: 14.5px; color: var(--cream-dim); margin-top: 18px; line-height: 1.7; }
+
+  .quickfix {
+    margin-top: 28px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 2.1;
+    color: var(--cream-dim);
+    background: var(--ink-2);
+    border: 1px dashed rgba(201,138,61,0.35);
+    padding: 24px 28px;
+  }
+  .quickfix b { color: var(--amber-bright); font-weight: 500; }
+
+  /* ---------- direction sections ---------- */
+  .direction { border-top: 1px solid var(--line); }
+  .dir-head { display: flex; align-items: flex-start; gap: 36px; margin-bottom: 14px; }
+  .dir-big-num {
+    font-family: var(--display);
+    font-size: clamp(72px, 9vw, 130px);
+    font-weight: 250;
+    font-style: italic;
+    line-height: 0.9;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201, 138, 61, 0.5);
+    flex-shrink: 0;
+    user-select: none;
+  }
+  .dir-title-block { padding-top: clamp(8px, 1.5vw, 26px); }
+  .dir-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: 0.3em; color: var(--amber); margin-bottom: 12px; }
+  .dir-name {
+    font-family: var(--display);
+    font-size: clamp(36px, 4.6vw, 62px);
+    font-weight: 420;
+    letter-spacing: -0.015em;
+    line-height: 1.02;
+  }
+  .dir-thesis {
+    font-size: 17.5px;
+    color: var(--cream-dim);
+    max-width: 620px;
+    margin: 26px 0 56px;
+  }
+  .dir-thesis strong { color: var(--cream); font-weight: 600; }
+
+  /* mockup browser frame */
+  .frame {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--ink-3);
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,0.6);
+  }
+  .frame .chrome {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--ink-2);
+  }
+  .frame .dots { display: flex; gap: 6px; }
+  .frame .dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(244,239,228,0.14); }
+  .frame .url {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--cream-faint);
+    background: rgba(0,0,0,0.25);
+    border-radius: 4px;
+    padding: 4px 14px;
+  }
+  .frame .viewport { position: relative; aspect-ratio: 16 / 10.4; overflow: hidden; }
+  .mock { position: absolute; inset: 0; container-type: size; }
+
+  .dir-body {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 56px;
+    align-items: start;
+  }
+  @media (max-width: 980px) { .dir-body { grid-template-columns: 1fr; } }
+
+  .mock-caption {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--cream-faint);
+    margin-top: 14px;
+    line-height: 1.9;
+  }
+
+  .dir-details h5 {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    color: var(--amber);
+    margin: 36px 0 16px;
+  }
+  .dir-details h5:first-child { margin-top: 0; }
+  .dir-details .moves { list-style: none; }
+  .dir-details .moves li {
+    font-size: 14.5px;
+    color: var(--cream-dim);
+    padding: 11px 0 11px 26px;
+    border-bottom: 1px solid var(--line-soft);
+    position: relative;
+  }
+  .dir-details .moves li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--amber);
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .dir-details .moves li b { color: var(--cream); font-weight: 600; }
+
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; }
+  .chip { display: flex; flex-direction: column; gap: 7px; align-items: center; }
+  .chip .sw { width: 52px; height: 52px; border-radius: 6px; border: 1px solid rgba(244,239,228,0.12); }
+  .chip .lb { font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.08em; color: var(--cream-faint); }
+
+  .type-spec { border: 1px solid var(--line); padding: 22px 24px; background: var(--ink-2); }
+  .type-spec .big { font-size: 26px; line-height: 1.15; margin-bottom: 8px; }
+  .type-spec .small { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--cream-faint); line-height: 1.9; }
+
+  .verdict-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 560px) { .verdict-cards { grid-template-columns: 1fr; } }
+  .vc { border: 1px solid var(--line); padding: 18px 20px; background: var(--ink-2); }
+  .vc .t { font-family: var(--mono); font-size: 9px; letter-spacing: 0.24em; margin-bottom: 10px; }
+  .vc.best .t { color: var(--green); }
+  .vc.risk .t { color: var(--ember); }
+  .vc p { font-size: 13.5px; color: var(--cream-dim); line-height: 1.65; }
+
+  /* =========================================================
+     MOCKUP 01 — THE MANIFESTO (editorial monograph, light)
+     ========================================================= */
+  .m1 {
+    background: #F7F1E3;
+    color: #1A1510;
+    font-family: var(--display);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .m1::before {
+    content: '';
+    position: absolute;
+    inset: 4.5cqw;
+    border: 1px solid rgba(26, 21, 16, 0.55);
+    outline: 1px solid rgba(26, 21, 16, 0.25);
+    outline-offset: 3px;
+    pointer-events: none;
+  }
+  .m1::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(26,21,16,0.05), transparent 55%),
+      radial-gradient(ellipse at 50% 110%, rgba(183,121,52,0.10), transparent 50%);
+    pointer-events: none;
+  }
+  .m1 .imprint {
+    font-family: var(--mono);
+    font-size: 1.35cqw;
+    letter-spacing: 0.55em;
+    color: #6B5D4D;
+    margin-bottom: 4.5cqh;
+    text-transform: uppercase;
+  }
+  .m1 .title-a {
+    font-size: 9.6cqw;
+    font-weight: 320;
+    font-style: italic;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+  .m1 .title-b {
+    font-size: 10.4cqw;
+    font-weight: 560;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    margin-top: 0.6cqh;
+  }
+  .m1 .title-b .dot { color: #B05A1E; }
+  .m1 .rubric {
+    font-family: var(--mono);
+    font-size: 1.35cqw;
+    letter-spacing: 0.22em;
+    color: #B05A1E;
+    margin-top: 4.5cqh;
+    text-transform: uppercase;
+  }
+  .m1 .byline {
+    font-style: italic;
+    font-size: 2.3cqw;
+    color: #4A3D2E;
+    margin-top: 1.6cqh;
+  }
+  .m1 .chapters {
+    position: absolute;
+    bottom: 7.5cqh;
+    left: 0; right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 3.4cqw;
+    font-family: var(--mono);
+    font-size: 1.15cqw;
+    letter-spacing: 0.2em;
+    color: #6B5D4D;
+  }
+  .m1 .chapters span b { color: #B05A1E; font-weight: 500; margin-right: 0.7em; }
+
+  /* =========================================================
+     MOCKUP 02 — THE WORKSHOP (drafting table, dark walnut)
+     ========================================================= */
+  .m2 {
+    background:
+      linear-gradient(rgba(224, 164, 90, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(224, 164, 90, 0.045) 1px, transparent 1px),
+      linear-gradient(rgba(224, 164, 90, 0.085) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(224, 164, 90, 0.085) 1px, transparent 1px),
+      #191309;
+    background-size: 3cqw 3cqw, 3cqw 3cqw, 15cqw 15cqw, 15cqw 15cqw;
+    color: #EFE6D4;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .m2 .reg {
+    position: absolute;
+    width: 3cqw; height: 3cqw;
+    opacity: 0.6;
+  }
+  .m2 .reg::before, .m2 .reg::after { content: ''; position: absolute; background: #C98A3D; }
+  .m2 .reg::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+  .m2 .reg::after { top: 50%; left: 0; right: 0; height: 1px; }
+  .m2 .reg.tl { top: 3cqh; left: 2cqw; }
+  .m2 .reg.tr { top: 3cqh; right: 2cqw; }
+  .m2 .reg.bl { bottom: 3cqh; left: 2cqw; }
+
+  .m2 .dim {
+    position: absolute;
+    top: 21cqh; left: 12cqw; width: 47cqw;
+    border-top: 1px solid #C98A3D;
+  }
+  .m2 .dim::before, .m2 .dim::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    width: 1px; height: 9px;
+    background: #C98A3D;
+  }
+  .m2 .dim::before { left: 0; }
+  .m2 .dim::after { right: 0; }
+  .m2 .dim .lbl {
+    position: absolute;
+    top: -3.6cqh;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.25cqw;
+    letter-spacing: 0.3em;
+    color: #C98A3D;
+    white-space: nowrap;
+  }
+  .m2 .big-name {
+    position: absolute;
+    top: 28cqh; left: 12cqw;
+    font-family: var(--display);
+    font-size: 7.2cqw;
+    font-weight: 480;
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    color: #F4EBD9;
+  }
+  .m2 .big-name em { font-style: italic; font-weight: 320; color: #E0A45A; }
+  .m2 .anno {
+    position: absolute;
+    top: 66cqh; left: 12cqw;
+    font-size: 1.5cqw;
+    letter-spacing: 0.14em;
+    color: #9C8E76;
+    line-height: 2.1;
+  }
+  .m2 .anno b { color: #E0A45A; font-weight: 500; }
+  .m2 .schematic {
+    position: absolute;
+    top: 26cqh; right: 7cqw;
+    width: 17cqw;
+    opacity: 0.9;
+  }
+  .m2 .schematic .node {
+    border: 1px solid rgba(224,164,90,0.55);
+    font-size: 1.05cqw;
+    letter-spacing: 0.18em;
+    color: #C9BA9B;
+    padding: 1.3cqh 0;
+    text-align: center;
+    margin-bottom: 1.8cqh;
+    background: rgba(25, 19, 9, 0.8);
+  }
+  .m2 .schematic .down {
+    text-align: center;
+    color: #C98A3D;
+    font-size: 1.6cqw;
+    margin: -0.6cqh 0 1cqh;
+  }
+  .m2 .schematic .node.out {
+    border: 1px solid #E0A45A;
+    color: #E0A45A;
+    box-shadow: 0 0 24px rgba(224, 164, 90, 0.18);
+  }
+  .m2 .titleblock {
+    position: absolute;
+    bottom: 4.5cqh; right: 2.6cqw;
+    border: 1px solid rgba(224,164,90,0.5);
+    font-size: 1.05cqw;
+    letter-spacing: 0.12em;
+    color: #9C8E76;
+    background: rgba(20, 15, 7, 0.85);
+  }
+  .m2 .titleblock div { display: flex; }
+  .m2 .titleblock div + div { border-top: 1px solid rgba(224,164,90,0.25); }
+  .m2 .titleblock span { padding: 0.9cqh 1.2cqw; }
+  .m2 .titleblock span:first-child {
+    width: 9cqw;
+    border-right: 1px solid rgba(224,164,90,0.25);
+    color: #C98A3D;
+  }
+  .m2 .titleblock span:last-child { color: #EFE6D4; }
+
+  /* =========================================================
+     MOCKUP 03 — THE EMBER (dark cinematic heat)
+     ========================================================= */
+  .m3 {
+    background: #0C0A08;
+    color: #F0E8DA;
+    overflow: hidden;
+  }
+  .m3 .glow {
+    position: absolute;
+    left: 50%; bottom: -42cqh;
+    transform: translateX(-50%);
+    width: 110cqw; height: 80cqh;
+    background: radial-gradient(ellipse at center, rgba(212, 118, 46, 0.38) 0%, rgba(212, 118, 46, 0.10) 38%, transparent 65%);
+    filter: blur(2px);
+  }
+  .m3 .horizon {
+    position: absolute;
+    left: 8cqw; right: 8cqw; bottom: 24cqh;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(224,164,90,0.9), transparent);
+    box-shadow: 0 0 18px rgba(224, 164, 90, 0.6);
+  }
+  .m3 .nav {
+    position: absolute;
+    top: 4.5cqh; left: 6cqw; right: 6cqw;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 1.2cqw;
+    letter-spacing: 0.26em;
+    color: rgba(240, 232, 218, 0.55);
+  }
+  .m3 .nav .lg { font-family: var(--display); font-style: italic; font-size: 1.8cqw; letter-spacing: 0; color: #F0E8DA; }
+  .m3 .h-line1 {
+    position: absolute;
+    top: 26cqh; left: 6cqw;
+    font-family: 'Instrument Serif', serif;
+    font-size: 8.8cqw;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .m3 .h-line2 {
+    position: absolute;
+    top: 41cqh; left: 6cqw;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 8.8cqw;
+    line-height: 1;
+    color: #E89B52;
+    text-shadow: 0 0 38px rgba(212, 118, 46, 0.55);
+  }
+  .m3 .h-sub {
+    position: absolute;
+    top: 60cqh; left: 6cqw;
+    font-family: var(--mono);
+    font-size: 1.35cqw;
+    letter-spacing: 0.3em;
+    color: rgba(240, 232, 218, 0.5);
+  }
+  .m3 .ticker {
+    position: absolute;
+    bottom: 8cqh; left: 0; right: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-family: var(--mono);
+    font-size: 1.3cqw;
+    letter-spacing: 0.34em;
+    color: rgba(232, 155, 82, 0.75);
+  }
+  .m3 .ticker .track { display: inline-block; animation: m3tick 22s linear infinite; }
+  @keyframes m3tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* =========================================================
+     MOCKUP 04 — THE LEDGER (systems index, precise light)
+     ========================================================= */
+  .m4 {
+    background:
+      linear-gradient(90deg, rgba(26, 21, 16, 0.07) 1px, transparent 1px),
+      #FAF7EF;
+    background-size: 16.666cqw 100%;
+    color: #1A1510;
+    font-family: 'Archivo', sans-serif;
+  }
+  .m4 .statusbar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 1.8cqh 3cqw;
+    border-bottom: 1px solid rgba(26, 21, 16, 0.65);
+    font-family: var(--mono);
+    font-size: 1.1cqw;
+    letter-spacing: 0.22em;
+    color: #4A3D2E;
+  }
+  .m4 .statusbar b { color: #1A1510; font-weight: 500; }
+  .m4 .statusbar .ok { color: #4C854C; }
+  .m4 .mast {
+    position: absolute;
+    top: 12cqh; left: 3cqw;
+    font-weight: 840;
+    font-size: 11.8cqw;
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+  }
+  .m4 .mast span { color: #B77934; }
+  .m4 .tagline {
+    position: absolute;
+    top: 13.5cqh; right: 3cqw;
+    width: 21cqw;
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 1.15cqw;
+    letter-spacing: 0.16em;
+    line-height: 2;
+    color: #6B5D4D;
+  }
+  .m4 .ledger {
+    position: absolute;
+    left: 3cqw; right: 3cqw; bottom: 7cqh;
+    font-family: var(--mono);
+    font-size: 1.35cqw;
+    letter-spacing: 0.1em;
+  }
+  .m4 .ledger .lrow {
+    display: grid;
+    grid-template-columns: 7cqw 1fr 16cqw 12cqw;
+    align-items: center;
+    padding: 1.9cqh 0;
+    border-top: 1px solid rgba(26, 21, 16, 0.5);
+    color: #4A3D2E;
+  }
+  .m4 .ledger .lrow:last-child { border-bottom: 1px solid rgba(26, 21, 16, 0.5); }
+  .m4 .ledger .id { color: #B77934; }
+  .m4 .ledger .nm { font-family: 'Archivo', sans-serif; font-weight: 640; font-size: 1.8cqw; letter-spacing: 0.01em; color: #1A1510; text-transform: uppercase; }
+  .m4 .ledger .st { display: flex; align-items: center; gap: 0.8cqw; font-size: 1.05cqw; }
+  .m4 .ledger .st i { width: 0.7cqw; height: 0.7cqw; border-radius: 50%; }
+  .m4 .ledger .st.act i { background: #4C854C; }
+  .m4 .ledger .st.grw i { background: #B77934; }
+  .m4 .ledger .yr { text-align: right; font-size: 1.05cqw; color: #8A7E6E; }
+
+  /* ---------- comparison table ---------- */
+  .compare-wrap { overflow-x: auto; margin-top: 56px; }
+  table.compare {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    min-width: 760px;
+  }
+  table.compare th {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    color: var(--amber);
+    text-align: left;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--line);
+    text-transform: uppercase;
+  }
+  table.compare td {
+    padding: 20px 18px;
+    border-bottom: 1px solid var(--line-soft);
+    color: var(--cream-dim);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  table.compare td:first-child {
+    font-family: var(--display);
+    font-size: 17px;
+    color: var(--cream);
+    white-space: nowrap;
+  }
+  table.compare td:first-child .mini { display: block; font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; color: var(--cream-faint); margin-top: 4px; }
+  .stars { font-family: var(--mono); letter-spacing: 0.2em; color: var(--amber-bright); white-space: nowrap; }
+  .stars .off { color: rgba(244,239,228,0.18); }
+
+  /* ---------- recommendation ---------- */
+  .reco {
+    border: 1px solid rgba(201, 138, 61, 0.4);
+    background: linear-gradient(135deg, var(--ink-2), rgba(201, 138, 61, 0.06));
+    padding: 56px 56px;
+    margin-top: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  @media (max-width: 720px) { .reco { padding: 36px 28px; } }
+  .reco::before {
+    content: '★';
+    position: absolute;
+    top: -40px; right: -10px;
+    font-size: 220px;
+    color: rgba(201, 138, 61, 0.07);
+    font-family: var(--display);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .reco .tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.3em; color: var(--amber); margin-bottom: 22px; }
+  .reco h3 {
+    font-family: var(--display);
+    font-size: clamp(26px, 3.2vw, 40px);
+    font-weight: 400;
+    line-height: 1.15;
+    max-width: 18ch;
+    margin-bottom: 26px;
+  }
+  .reco h3 em { font-style: italic; color: var(--amber-bright); }
+  .reco p { max-width: 660px; color: var(--cream-dim); font-size: 15.5px; margin-bottom: 16px; }
+  .reco p b { color: var(--cream); font-weight: 600; }
+
+  /* ---------- input / questions ---------- */
+  .q-list { margin-top: 56px; counter-reset: q; }
+  .q-item {
+    display: flex;
+    gap: 32px;
+    padding: 34px 0;
+    border-top: 1px solid var(--line);
+  }
+  .q-item:last-child { border-bottom: 1px solid var(--line); }
+  .q-item .qn {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 30px;
+    font-weight: 300;
+    color: var(--amber);
+    flex-shrink: 0;
+    width: 56px;
+    line-height: 1.2;
+  }
+  .q-item h4 { font-size: 17.5px; font-weight: 600; margin-bottom: 8px; }
+  .q-item p { font-size: 14.5px; color: var(--cream-dim); max-width: 640px; }
+
+  /* ---------- footer ---------- */
+  footer.deck-foot {
+    border-top: 1px solid var(--line);
+    padding: 56px 0 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  footer.deck-foot .sig { font-family: var(--display); font-style: italic; font-size: 21px; color: var(--cream-dim); }
+  footer.deck-foot .fine { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; color: var(--cream-faint); }
+
+  /* ---------- reveal animation ---------- */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s cubic-bezier(0.2, 0.65, 0.3, 1), transform 0.9s cubic-bezier(0.2, 0.65, 0.3, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .m3 .ticker .track { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="deck-nav">
+  <div class="inner">
+    <div class="brand"><b>K/STUDIO</b> — KOCHAVER.COM REDESIGN REVIEW</div>
+    <div class="links">
+      <a href="#diagnosis">00 DIAGNOSIS</a>
+      <a href="#d1" class="hide-sm">01 MANIFESTO</a>
+      <a href="#d2" class="hide-sm">02 WORKSHOP</a>
+      <a href="#d3" class="hide-sm">03 EMBER</a>
+      <a href="#d4" class="hide-sm">04 LEDGER</a>
+      <a href="#verdict">05 VERDICT</a>
+      <a href="#input">06 YOUR INPUT</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ COVER ============ -->
+<header class="cover">
+  <div class="wrap">
+    <div class="eyebrow reveal">STUDIO REVIEW · PREPARED FOR KODY KOCHAVER · JUNE 2026</div>
+    <h1 class="reveal">Four ways to make kochaver.com <em>speak with authority.</em></h1>
+    <p class="sub reveal">The current site is heading the right direction — the voice is real, the thesis is yours, the restraint is tasteful. But right now it whispers. This document is an honest read of where the site stands, followed by four distinct directions a redesign could take. Each one is visualized, argued, and priced in trade-offs. Pick one, mix two, or push back on all of it.</p>
+    <div class="meta-row reveal">
+      <div><span class="k">SUBJECT</span><span class="v">kochaver.com</span></div>
+      <div><span class="k">CURRENT POSITIONING</span><span class="v">Artificial Integration</span></div>
+      <div><span class="k">DIRECTIONS PRESENTED</span><span class="v">04</span></div>
+      <div><span class="k">DECISION NEEDED</span><span class="v">Pick a lane (or a hybrid)</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ DIAGNOSIS ============ -->
+<section id="diagnosis">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">00</span>
+      <h2 class="sec-title">Where the site stands <em>today.</em></h2>
+    </div>
+    <p class="sec-intro reveal">I went through the live site top to bottom. Here's the honest read — what's already strong enough to build on, and what's keeping it from landing with the weight your story deserves.</p>
+
+    <div class="diag-grid">
+      <div class="diag-col good reveal">
+        <h3>✓ &nbsp;WHAT'S WORKING — KEEP IT</h3>
+        <div class="diag-item">
+          <span class="n">A</span>
+          <div>
+            <h4>You own a phrase</h4>
+            <p>"Artificial Integration" is genuinely yours. Most consultants are selling AI; you're selling the part everyone else skips. That's a positioning asset most personal sites would kill for.</p>
+          </div>
+        </div>
+        <div class="diag-item">
+          <span class="n">B</span>
+          <div>
+            <h4>The voice is real</h4>
+            <p>"A good jig doesn't cut the board for you." "One board at a time." The woodworking and recovery threads make the writing impossible to mistake for anyone else's. The copy is already doing authority work the design isn't matching.</p>
+          </div>
+        </div>
+        <div class="diag-item">
+          <span class="n">C</span>
+          <div>
+            <h4>The material palette is right</h4>
+            <p>Warm charcoal, cream, amber — wood, paper, ember. It's the right world. The serif (Instrument) has the right temperature. None of the four directions throws this away; they each turn it up differently.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="diag-col bad reveal">
+        <h3>✕ &nbsp;WHAT'S HOLDING IT BACK</h3>
+        <div class="diag-item">
+          <span class="n">1</span>
+          <div>
+            <h4>It whispers</h4>
+            <p>The hero headline sits at modest scale in a sea of dark space. The empty space reads as absence, not confidence. Authority needs either scale or density — right now you have neither.</p>
+          </div>
+        </div>
+        <div class="diag-item">
+          <span class="n">2</span>
+          <div>
+            <h4>One column, every section</h4>
+            <p>Hero, background, philosophy, work, writing — all the same centered column rhythm. By the third section the eye stops registering hierarchy. Nothing breaks the grid, so nothing feels important.</p>
+          </div>
+        </div>
+        <div class="diag-item">
+          <span class="n">3</span>
+          <div>
+            <h4>Claims without evidence</h4>
+            <p>"Twenty years integrating systems" — but there's nothing to look at. No artifacts, no diagrams, no photos of the sauna build, no screenshots of Patina. Authority is shown, not told. This is the single biggest gap.</p>
+          </div>
+        </div>
+        <div class="diag-item">
+          <span class="n">4</span>
+          <div>
+            <h4>The pieces don't compound</h4>
+            <p>Family Agent, Patina, the sauna, the writing — presented as parallel list items rather than one coherent body of work proving one thesis. A stranger leaves with four facts instead of one impression.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="principle reveal">
+      <div class="tag">THE OPERATING PRINCIPLE FOR THIS REDESIGN</div>
+      <p>Authority on the web is three things: <em>scale</em> (commit to the statement), <em>evidence</em> (show the work, don't describe it), and <em>a point of view</em> (one thesis everything serves). All four directions that follow are different routes to those same three things.</p>
+      <p class="foot">Worth saying out loud: authority is not the same as loudness. Two of these directions get there by turning the volume up. Two get there by turning the precision up.</p>
+    </div>
+
+    <div class="quickfix reveal">
+      <b>REGARDLESS OF DIRECTION — FIX THIS WEEK:</b> the hero says "a decade" while the background section says "two decade[s]" — pick one number and fix the typo. Small thing, but a site about precision integration can't have a loose board in paragraph two.
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIRECTION 01 — THE MANIFESTO ============ -->
+<section class="direction" id="d1">
+  <div class="wrap">
+    <div class="dir-head reveal">
+      <div class="dir-big-num">01</div>
+      <div class="dir-title-block">
+        <div class="dir-kicker">DIRECTION ONE · EDITORIAL MONOGRAPH</div>
+        <h2 class="dir-name">The Manifesto</h2>
+      </div>
+    </div>
+    <p class="dir-thesis reveal"><strong>Authority through authorship.</strong> You coined "Artificial Integration" — so the site becomes the definitive published document of that idea. Not a portfolio with a blog attached; a monograph with evidence attached. Think large-format print: title page, numbered chapters, drop caps, marginalia, pull quotes set like rubrication in a fine book.</p>
+
+    <div class="dir-body">
+      <div class="reveal">
+        <div class="frame">
+          <div class="chrome">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="url">kochaver.com — the title page</div>
+          </div>
+          <div class="viewport">
+            <div class="mock m1">
+              <div class="imprint">KOCHAVER · EST. 2006 · A WORKING THESIS</div>
+              <div class="title-a">Artificial</div>
+              <div class="title-b">Integration<span class="dot">.</span></div>
+              <div class="rubric">or: why the hardest part of AI isn't the AI</div>
+              <div class="byline">by Kody Kochaver — systems integrator</div>
+              <div class="chapters">
+                <span><b>I.</b>BACKGROUND</span>
+                <span><b>II.</b>PHILOSOPHY</span>
+                <span><b>III.</b>BUILDS</span>
+                <span><b>IV.</b>WRITING</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="mock-caption">HOMEPAGE AS TITLE PAGE — the thesis IS the masthead. Your name moves to the byline, the idea takes top billing. Scrolling reads like turning into chapter one.</p>
+      </div>
+
+      <div class="dir-details reveal">
+        <h5>THE KEY MOVES</h5>
+        <ul class="moves">
+          <li><b>The phrase leads, you follow.</b> "Artificial Integration" becomes the site title; "by Kody Kochaver" is the byline. Subtle, but it flips you from job-seeker to idea-owner.</li>
+          <li><b>Chapters, not sections.</b> Background → Philosophy → Builds → Writing become numbered chapters with running headers and folio marks. Navigation feels like a table of contents.</li>
+          <li><b>Writing gets promoted to the center.</b> Essays presented like journal articles — abstract, reading time, pull quotes. The LinkedIn piece becomes Chapter IV's anchor.</li>
+          <li><b>Projects become case evidence.</b> Family Agent, Patina, and the sauna are presented as "field notes" supporting the thesis, each with one strong artifact image.</li>
+        </ul>
+
+        <h5>PALETTE</h5>
+        <div class="chips">
+          <div class="chip"><div class="sw" style="background:#F7F1E3"></div><div class="lb">PAPER</div></div>
+          <div class="chip"><div class="sw" style="background:#1A1510"></div><div class="lb">INK</div></div>
+          <div class="chip"><div class="sw" style="background:#B05A1E"></div><div class="lb">RUBRIC</div></div>
+          <div class="chip"><div class="sw" style="background:#4A3D2E"></div><div class="lb">SEPIA</div></div>
+        </div>
+
+        <h5>TYPE</h5>
+        <div class="type-spec">
+          <div class="big" style="font-family:'Fraunces',serif;font-weight:560;">Fraunces <em style="font-weight:320;">— display &amp; text</em></div>
+          <div class="small">+ JETBRAINS MONO FOR FOLIOS &amp; MARGINALIA<br>HIGH-CONTRAST SERIF, OPTICAL SIZING, DROP CAPS</div>
+        </div>
+
+        <h5>THE TRADE</h5>
+        <div class="verdict-cards">
+          <div class="vc best">
+            <div class="t">BEST IF</div>
+            <p>Your #1 goal is being known for the idea — consulting, speaking, being cited. This is the strongest "thought leadership" play of the four.</p>
+          </div>
+          <div class="vc risk">
+            <div class="t">WATCH OUT</div>
+            <p>Light and literary can read as academic if the essays don't keep pace. This direction makes a promise about your writing cadence.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIRECTION 02 — THE WORKSHOP ============ -->
+<section class="direction" id="d2">
+  <div class="wrap">
+    <div class="dir-head reveal">
+      <div class="dir-big-num">02</div>
+      <div class="dir-title-block">
+        <div class="dir-kicker">DIRECTION TWO · DRAFTING TABLE</div>
+        <h2 class="dir-name">The Workshop</h2>
+      </div>
+    </div>
+    <p class="dir-thesis reveal"><strong>Authority through evidence of making.</strong> This is the direction only you can do. It fuses your two lives — the integrator and the builder — into one visual language: the technical drawing. Drafting grids, dimension lines, title blocks, cut lists, registration marks. Every project presented as a numbered drawing sheet. The jig metaphor stops being copy and becomes the interface.</p>
+
+    <div class="dir-body">
+      <div class="reveal">
+        <div class="frame">
+          <div class="chrome">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="url">kochaver.com — sheet 01 of 06</div>
+          </div>
+          <div class="viewport">
+            <div class="mock m2">
+              <div class="reg tl"></div>
+              <div class="reg tr"></div>
+              <div class="reg bl"></div>
+              <div class="dim"><span class="lbl">COMPLEX ──── 20 YEARS ──── SIMPLE</span></div>
+              <div class="big-name">Kody Kochaver<br><em>builds things that hold.</em></div>
+              <div class="anno">FIELD: SYSTEMS INTEGRATION → AI<br>METHOD: <b>VISION BEFORE TOOLS</b> · <b>ENABLE, DON'T TAKE OVER</b> · <b>BUILT TO LAST</b></div>
+              <div class="schematic">
+                <div class="node">AV SYSTEMS</div>
+                <div class="node">ENTERPRISE OPS</div>
+                <div class="node">AI WORKFLOWS</div>
+                <div class="down">▼</div>
+                <div class="node out">ONE SIMPLE EXPERIENCE</div>
+              </div>
+              <div class="titleblock">
+                <div><span>PROJECT</span><span>KOCHAVER.COM</span></div>
+                <div><span>SHEET</span><span>01 — HOME</span></div>
+                <div><span>REV</span><span>2026.06 · BUILT TO LAST</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="mock-caption">HOMEPAGE AS DRAWING SHEET — dimension lines quantify the career, the schematic shows the thesis in one glance, and the title block (bottom-right, like every real drawing you've ever stamped) becomes your signature element sitewide.</p>
+      </div>
+
+      <div class="dir-details reveal">
+        <h5>THE KEY MOVES</h5>
+        <ul class="moves">
+          <li><b>Projects become drawing sheets.</b> Family Agent = SHEET 02, Patina = SHEET 03, Sauna = SHEET 04. Each gets specs, materials, status, tolerances — and real photos/screenshots pinned to the grid like reference images on a drafting table.</li>
+          <li><b>The sauna build earns full citizenship.</b> In this language, a physical build and a software build are the same artifact. The thing that felt like a tangent becomes your proof of method.</li>
+          <li><b>Diagrams do the talking.</b> One drawn schematic per project: what was complex, what you did, what got simple. Evidence the current site completely lacks.</li>
+          <li><b>Mono annotations everywhere.</b> Dates, statuses, rev numbers. The site feels maintained, like a shop where the tools are sharp and hung in order.</li>
+        </ul>
+
+        <h5>PALETTE</h5>
+        <div class="chips">
+          <div class="chip"><div class="sw" style="background:#191309"></div><div class="lb">WALNUT</div></div>
+          <div class="chip"><div class="sw" style="background:#F4EBD9"></div><div class="lb">VELLUM</div></div>
+          <div class="chip"><div class="sw" style="background:#C98A3D"></div><div class="lb">AMBER</div></div>
+          <div class="chip"><div class="sw" style="background:#E0A45A"></div><div class="lb">PENCIL</div></div>
+        </div>
+
+        <h5>TYPE</h5>
+        <div class="type-spec">
+          <div class="big" style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:21px;">IBM PLEX MONO — annotation</div>
+          <div class="small" style="margin-top:6px;">+ <span style="font-family:'Fraunces',serif;font-size:15px;letter-spacing:0;color:#F4EFE4;">Fraunces for headlines</span> — WARMTH AGAINST THE GRID</div>
+        </div>
+
+        <h5>THE TRADE</h5>
+        <div class="verdict-cards">
+          <div class="vc best">
+            <div class="t">BEST IF</div>
+            <p>You want the most ownable, least copyable identity. No other AI consultant can credibly claim this aesthetic — you've actually got the sawdust.</p>
+          </div>
+          <div class="vc risk">
+            <div class="t">WATCH OUT</div>
+            <p>Needs real artifacts to work — build photos, screenshots, actual diagrams. The frame is honest, so empty frames would show.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIRECTION 03 — THE EMBER ============ -->
+<section class="direction" id="d3">
+  <div class="wrap">
+    <div class="dir-head reveal">
+      <div class="dir-big-num">03</div>
+      <div class="dir-title-block">
+        <div class="dir-kicker">DIRECTION THREE · DARK CINEMATIC</div>
+        <h2 class="dir-name">The Ember</h2>
+      </div>
+    </div>
+    <p class="dir-thesis reveal"><strong>Authority through atmosphere and scale.</strong> Your current hero already lives in the dark — this direction commits to it completely. The whole site becomes one continuous dark world: heat, grain, wood smoke, a single ember glow. Type gets enormous — ten-percent-of-the-viewport enormous. Projects become full-bleed chapters you move through like rooms. The sauna isn't a project here; it's the metaphor for the entire site. Heat, ritual, transformation.</p>
+
+    <div class="dir-body">
+      <div class="reveal">
+        <div class="frame">
+          <div class="chrome">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="url">kochaver.com — enter the heat</div>
+          </div>
+          <div class="viewport">
+            <div class="mock m3">
+              <div class="glow"></div>
+              <div class="horizon"></div>
+              <div class="nav">
+                <span class="lg">Kody Kochaver</span>
+                <span>WORK&nbsp;&nbsp;&nbsp;THINKING&nbsp;&nbsp;&nbsp;CONNECT</span>
+              </div>
+              <div class="h-line1">Complex things,</div>
+              <div class="h-line2">made simple.</div>
+              <div class="h-sub">ARTIFICIAL INTEGRATION — TWENTY YEARS IN THE MAKING</div>
+              <div class="ticker">
+                <div class="track">FAMILY AGENT · PATINA · THE SAUNA BUILD · ARTIFICIAL INTEGRATION · ONE BOARD AT A TIME · FAMILY AGENT · PATINA · THE SAUNA BUILD · ARTIFICIAL INTEGRATION · ONE BOARD AT A TIME ·&nbsp;</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="mock-caption">HOMEPAGE AS FIRST ROOM — massive Instrument Serif (kept from your current site, finally at the scale it deserves), an ember horizon that follows you down the page, and a slow ticker of the body of work.</p>
+      </div>
+
+      <div class="dir-details reveal">
+        <h5>THE KEY MOVES</h5>
+        <ul class="moves">
+          <li><b>Scale as the statement.</b> Headlines at 9–12vw. The current site's biggest problem — whispering — solved by the bluntest possible instrument, executed with taste.</li>
+          <li><b>Scroll choreography.</b> Sections reveal like heat rising: slow parallax on the glow, text that sharpens as it enters. One well-orchestrated journey rather than scattered fades.</li>
+          <li><b>Projects as rooms.</b> Each build gets a full-viewport chapter with its own temperature — Family Agent cooler, the sauna glowing hottest.</li>
+          <li><b>The ember thread.</b> A single glowing horizon line travels the entire page, connecting hero to footer — the "one continuous thing" feeling the current site lacks.</li>
+        </ul>
+
+        <h5>PALETTE</h5>
+        <div class="chips">
+          <div class="chip"><div class="sw" style="background:#0C0A08"></div><div class="lb">CHAR</div></div>
+          <div class="chip"><div class="sw" style="background:#D4762E"></div><div class="lb">EMBER</div></div>
+          <div class="chip"><div class="sw" style="background:#E89B52"></div><div class="lb">GLOW</div></div>
+          <div class="chip"><div class="sw" style="background:#F0E8DA"></div><div class="lb">ASH</div></div>
+        </div>
+
+        <h5>TYPE</h5>
+        <div class="type-spec">
+          <div class="big" style="font-family:'Instrument Serif',serif;">Instrument Serif <em>— kept, at 10× the scale</em></div>
+          <div class="small">+ JETBRAINS MONO TICKERS &amp; WAYFINDING<br>YOUR CURRENT FONT, FINALLY ALLOWED TO BREATHE</div>
+        </div>
+
+        <h5>THE TRADE</h5>
+        <div class="verdict-cards">
+          <div class="vc best">
+            <div class="t">BEST IF</div>
+            <p>You want maximum first-impression impact — the version a stranger screenshots and shares. The strongest "Awwwards energy" of the four.</p>
+          </div>
+          <div class="vc risk">
+            <div class="t">WATCH OUT</div>
+            <p>Atmosphere can outrun substance. Long essays are harder to read in a dark theatre, and the motion work is the most engineering effort of the four.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIRECTION 04 — THE LEDGER ============ -->
+<section class="direction" id="d4">
+  <div class="wrap">
+    <div class="dir-head reveal">
+      <div class="dir-big-num">04</div>
+      <div class="dir-title-block">
+        <div class="dir-kicker">DIRECTION FOUR · SYSTEMS INDEX</div>
+        <h2 class="dir-name">The Ledger</h2>
+      </div>
+    </div>
+    <p class="dir-thesis reveal"><strong>Authority through precision.</strong> An integrator's own site should feel perfectly integrated. This direction makes the structure visible: a real grid you can see, everything numbered, indexed, time-stamped, and statused like a system manifest. No atmosphere, no theatre — just the quiet confidence of a person whose shop is in perfect order. Swiss rigor, but in your warm materials so it never goes cold.</p>
+
+    <div class="dir-body">
+      <div class="reveal">
+        <div class="frame">
+          <div class="chrome">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="url">kochaver.com — system manifest v3.0</div>
+          </div>
+          <div class="viewport">
+            <div class="mock m4">
+              <div class="statusbar">
+                <span><b>KOCHAVER.SYS</b> — SYSTEMS INTEGRATOR</span>
+                <span class="ok">● ALL SYSTEMS SIMPLE</span>
+                <span>V3.0 — 2026</span>
+              </div>
+              <div class="mast">Kocha<span>ver</span></div>
+              <div class="tagline">COMPLEX SYSTEMS IN<br>SIMPLE EXPERIENCES OUT<br>SINCE 2006</div>
+              <div class="ledger">
+                <div class="lrow"><span class="id">001</span><span class="nm">Family Agent</span><span class="st act"><i></i>ACTIVE BUILD</span><span class="yr">2025—</span></div>
+                <div class="lrow"><span class="id">002</span><span class="nm">Patina</span><span class="st act"><i></i>ACTIVE BUILD</span><span class="yr">2025—</span></div>
+                <div class="lrow"><span class="id">003</span><span class="nm">The Sauna Build</span><span class="st grw"><i></i>GROWING</span><span class="yr">2024—</span></div>
+                <div class="lrow"><span class="id">004</span><span class="nm">Writing</span><span class="st grw"><i></i>ONGOING</span><span class="yr">2024—</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="mock-caption">HOMEPAGE AS MANIFEST — a visible grid, a status bar that's actually true, and the body of work as a ledger. Every row opens into a full entry. The site itself becomes the proof of your method.</p>
+      </div>
+
+      <div class="dir-details reveal">
+        <h5>THE KEY MOVES</h5>
+        <ul class="moves">
+          <li><b>The index is the interface.</b> Everything on the site — projects, essays, principles — lives in one numbered system. A stranger understands the full body of work in ten seconds.</li>
+          <li><b>Live-feeling metadata.</b> "Last shipped," version numbers, build statuses pulled from the CMS. The site demonstrates maintenance, which IS the brand promise.</li>
+          <li><b>Type does the flexing.</b> A heavy grotesque masthead at full width — scale without theatrics. The one loud moment in an otherwise exact system.</li>
+          <li><b>Warmth through material, not decoration.</b> Cream paper, amber status ink, green "active" dots. Swiss bones, workshop skin.</li>
+        </ul>
+
+        <h5>PALETTE</h5>
+        <div class="chips">
+          <div class="chip"><div class="sw" style="background:#FAF7EF"></div><div class="lb">PAPER</div></div>
+          <div class="chip"><div class="sw" style="background:#1A1510"></div><div class="lb">INK</div></div>
+          <div class="chip"><div class="sw" style="background:#B77934"></div><div class="lb">AMBER</div></div>
+          <div class="chip"><div class="sw" style="background:#4C854C"></div><div class="lb">ACTIVE</div></div>
+        </div>
+
+        <h5>TYPE</h5>
+        <div class="type-spec">
+          <div class="big" style="font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-0.02em;">ARCHIVO HEAVY — masthead</div>
+          <div class="small">+ JETBRAINS MONO FOR THE LEDGER ROWS<br>GROTESQUE PRECISION, ZERO ORNAMENT</div>
+        </div>
+
+        <h5>THE TRADE</h5>
+        <div class="verdict-cards">
+          <div class="vc best">
+            <div class="t">BEST IF</div>
+            <p>Your audience is technical — engineering leaders, founders — who trust order over atmosphere. Also the fastest of the four to build well.</p>
+          </div>
+          <div class="vc risk">
+            <div class="t">WATCH OUT</div>
+            <p>The least emotional direction. The recovery and craft story — your most human material — has to live entirely in the writing, because the design won't carry it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARISON + VERDICT ============ -->
+<section class="direction" id="verdict">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title">Side by side, <em>then a verdict.</em></h2>
+    </div>
+    <p class="sec-intro reveal">All four solve the whisper problem. They differ in where the authority comes from, what they demand from you, and who they're speaking to.</p>
+
+    <div class="compare-wrap reveal">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>Direction</th>
+            <th>Authority comes from</th>
+            <th>Speaks loudest to</th>
+            <th>Demands from you</th>
+            <th>Boldness</th>
+            <th>Build effort</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>The Manifesto<span class="mini">01 · EDITORIAL</span></td>
+            <td>Owning the idea — the site reads as the published source of "Artificial Integration."</td>
+            <td>People who hire thinkers: speaking, advisory, consulting.</td>
+            <td>A steady writing cadence. The design promises essays.</td>
+            <td><span class="stars">★★★<span class="off">★★</span></span></td>
+            <td><span class="stars">★★<span class="off">★★★</span></span></td>
+          </tr>
+          <tr>
+            <td>The Workshop<span class="mini">02 · DRAFTING TABLE</span></td>
+            <td>Evidence of making — drawings, specs, artifacts. The most differentiated identity.</td>
+            <td>Everyone — uniquely credible to both makers and executives.</td>
+            <td>Real artifacts: build photos, screenshots, diagrams.</td>
+            <td><span class="stars">★★★★<span class="off">★</span></span></td>
+            <td><span class="stars">★★★<span class="off">★★</span></span></td>
+          </tr>
+          <tr>
+            <td>The Ember<span class="mini">03 · CINEMATIC</span></td>
+            <td>Atmosphere and scale — an experience people remember and share.</td>
+            <td>Design-literate audiences; the screenshot-and-share crowd.</td>
+            <td>Motion engineering, and restraint to keep substance ahead of style.</td>
+            <td><span class="stars">★★★★★</span></td>
+            <td><span class="stars">★★★★<span class="off">★</span></span></td>
+          </tr>
+          <tr>
+            <td>The Ledger<span class="mini">04 · SYSTEMS INDEX</span></td>
+            <td>Precision and order — the site itself proves the integration method.</td>
+            <td>Technical leaders who distrust decoration.</td>
+            <td>Honest upkeep — stale statuses would betray the whole premise.</td>
+            <td><span class="stars">★★★<span class="off">★★</span></span></td>
+            <td><span class="stars">★★<span class="off">★★★</span></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="reco reveal">
+      <div class="tag">MY RECOMMENDATION — PUSH BACK FREELY</div>
+      <h3>The Workshop, <em>lit like the Ember.</em></h3>
+      <p>If this were my site, I'd build <b>Direction 02</b> as the bones and borrow <b>Direction 03's lighting</b> for the hero — the drafting table after dark, one work lamp on, ember glow at the edges. Here's the reasoning:</p>
+      <p><b>It's the only direction no one can copy.</b> Any AI consultant can go cinematic or Swiss. Nobody else has twenty years of integration work AND a sauna they built with their hands AND a recovery story that explains why "built to last" isn't a slogan. The Workshop is the only direction where all three of those become one argument.</p>
+      <p><b>It converts your biggest weakness into the centerpiece.</b> The current site's missing evidence becomes the entire visual language — every drawing sheet demands an artifact, which forces the site to show the work.</p>
+      <p><b>And it keeps your metaphors honest.</b> "A good jig doesn't cut the board for you" stops being a nice line and becomes the design system. That's the kind of coherence juries — and clients — actually reward.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ YOUR INPUT ============ -->
+<section class="direction" id="input">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">06</span>
+      <h2 class="sec-title">What I need <em>from you.</em></h2>
+    </div>
+    <p class="sec-intro reveal">Five questions. Your answers determine the direction more than my opinion does — a couple of them could flip the recommendation entirely.</p>
+
+    <div class="q-list">
+      <div class="q-item reveal">
+        <div class="qn">Q1</div>
+        <div>
+          <h4>Who is this site really for?</h4>
+          <p>Hiring managers and consulting clients? Peers and readers? Future collaborators? If it's clients, Work leads and The Workshop or Ledger wins. If it's readers, Writing leads and The Manifesto gets much stronger.</p>
+        </div>
+      </div>
+      <div class="q-item reveal">
+        <div class="qn">Q2</div>
+        <div>
+          <h4>Dark or light as the dominant world?</h4>
+          <p>You currently live in both — dark hero, cream body. Directions 02/03 commit to dark; 01/04 commit to light. The hybrid I recommended keeps a dark hero over a vellum body, closest to what you have now.</p>
+        </div>
+      </div>
+      <div class="q-item reveal">
+        <div class="qn">Q3</div>
+        <div>
+          <h4>How much of the sauna and recovery story belongs HERE?</h4>
+          <p>It's your most human material, and right now it's quarantined on thesaunabuild.com. The Workshop direction integrates it as proof of method. If you'd rather keep the two worlds separate, that changes the weighting.</p>
+        </div>
+      </div>
+      <div class="q-item reveal">
+        <div class="qn">Q4</div>
+        <div>
+          <h4>What artifacts actually exist?</h4>
+          <p>Build photos of the sauna? Patina screenshots? Old AV system diagrams? Family Agent architecture sketches? Inventory what you have — The Workshop and The Manifesto both live or die on real evidence.</p>
+        </div>
+      </div>
+      <div class="q-item reveal">
+        <div class="qn">Q5</div>
+        <div>
+          <h4>What's your appetite for motion?</h4>
+          <p>The Ember is a motion-first experience; The Ledger barely moves. Where do you sit between "site as film" and "site as document"? Be honest about maintenance too — choreography is a commitment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="deck-foot">
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;width:100%;">
+    <div class="sig">Mark it up, push back, pick a lane — then we build.</div>
+    <div class="fine">K/STUDIO · PREPARED FOR KODY KOCHAVER · JUNE 2026 · ONE BOARD AT A TIME</div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    }
+  }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
