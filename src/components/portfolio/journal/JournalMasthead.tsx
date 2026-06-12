@@ -82,7 +82,7 @@ export function JournalMasthead({ lede, thesisHref }: JournalMastheadProps) {
               href="#practice"
               className="font-mono text-[11px] tracking-[0.2em] border border-journal-line-strong text-journal-ink px-7 py-4 hover:border-journal-rubric hover:text-journal-rubric transition-colors duration-200"
             >
-              WORK WITH ME
+              HOW I WORK
             </a>
           </div>
 
@@ -90,8 +90,8 @@ export function JournalMasthead({ lede, thesisHref }: JournalMastheadProps) {
             className="font-mono text-[10px] tracking-[0.22em] text-journal-ink-faint mt-12 opacity-0 animate-hero-fade-in"
             style={{ animationDelay: '620ms' }}
           >
-            PREVIOUSLY: <span className="text-journal-ink-soft">JYDO · BLACKTEE · AVIDEX</span> — NOW:
-            INDEPENDENT AI ADOPTION PRACTICE
+            PREVIOUSLY: <span className="text-journal-ink-soft">JYDO · BLACKTEE · AVIDEX</span> — FOCUS:
+            AI ADOPTION &amp; INTEGRATION
           </p>
         </div>
 

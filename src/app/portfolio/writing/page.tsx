@@ -1,47 +1,41 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { getPayloadClient } from '@/lib/payload'
 import { generatePortfolioMetadata } from '@/lib/metadata'
-import { PortfolioNav } from '@/components/portfolio/PortfolioNav'
-import { PortfolioFooter } from '@/components/portfolio/PortfolioFooter'
-import { WritingLink } from '@/components/portfolio/WritingLink'
-import { FadeIn } from '@/components/shared/FadeIn'
+import { JournalNav } from '@/components/portfolio/journal/JournalNav'
+import { JournalFooter } from '@/components/portfolio/journal/JournalFooter'
+import { SectionHead } from '@/components/portfolio/journal/SectionHead'
 
 export const metadata: Metadata = generatePortfolioMetadata({
-  title: 'Writing',
+  title: 'The Writing',
   description:
-    'Thinking out loud about AI integration, systems thinking, and building with intention.',
+    'The thesis, argued in public — working papers on AI adoption and the discipline of integration.',
   alternates: { canonical: '/writing' },
 })
 
 interface WritingItem {
-  source: string
   title: string
   excerpt: string
   href: string
-  publishedDate?: string | null
+  source: string
+  year: string | null
 }
 
 const fallbackPosts: WritingItem[] = [
   {
-    source: 'The Sauna Build',
-    title: 'The Journey Behind The Sauna Build',
+    title: 'On Artificial Integration: Why the Hardest Part of AI Isn’t the AI',
     excerpt:
-      'Six months sober. If you’d told me a year ago that I would be sitting here, reflecting on this milestone, I probably wouldn’t have believed you.',
-    href: 'https://thesaunabuild.com/posts/the-journey-behind-the-sauna-build',
+      'The phrase landed at my kitchen table: artificial integration, not artificial intelligence. The discipline of designing workflows where AI reduces cognitive friction instead of adding to it.',
+    href: '#',
+    source: 'LinkedIn',
+    year: null,
   },
   {
-    source: 'The Sauna Build',
-    title: 'Don’t do it alone.',
-    excerpt:
-      'Recovery isn’t just about quitting something, it’s about building something better in its place.',
-    href: 'https://thesaunabuild.com/posts/dont-do-it-alone',
-  },
-  {
-    source: 'The Sauna Build',
-    title: 'Setbacks: Crafting a better path forward.',
-    excerpt:
-      'The initial momentum was exhilarating. Then came the zoning permit denial.',
-    href: 'https://thesaunabuild.com/posts/setbacks-crafting-a-better-path-forward',
+    title: 'Artificial Integration',
+    excerpt: 'The working thesis, in its first public form.',
+    href: '#',
+    source: 'LinkedIn',
+    year: null,
   },
 ]
 
@@ -53,32 +47,18 @@ export default async function WritingIndexPage() {
     const data = await payload.find({
       collection: 'posts',
       where: {
-        and: [
-          { status: { equals: 'published' } },
-          {
-            or: [
-              { site: { equals: 'portfolio' } },
-              { featured: { equals: true } },
-            ],
-          },
-        ],
+        and: [{ site: { equals: 'portfolio' } }, { status: { equals: 'published' } }],
       },
       sort: '-publishedDate',
       limit: 50,
     })
-
     if (data.docs.length > 0) {
       posts = data.docs.map((doc: any) => ({
-        source: doc.site === 'sauna-build' ? 'The Sauna Build' : 'LinkedIn',
         title: doc.title || '',
         excerpt: doc.excerpt || '',
-        href:
-          doc.site === 'sauna-build'
-            ? `https://thesaunabuild.com/posts/${doc.slug}`
-            : doc.slug
-              ? `/writing/${doc.slug}`
-              : '#',
-        publishedDate: doc.publishedDate,
+        href: doc.slug ? `/writing/${doc.slug}` : '#',
+        source: 'LinkedIn',
+        year: doc.publishedDate ? String(new Date(doc.publishedDate).getFullYear()) : null,
       }))
     }
   } catch {
@@ -86,49 +66,60 @@ export default async function WritingIndexPage() {
   }
 
   return (
-    <main className="min-h-screen bg-portfolio-bg text-portfolio-text">
-      <PortfolioNav />
+    <main className="min-h-screen bg-journal-paper text-journal-ink">
+      <JournalNav />
 
-      <section className="bg-portfolio-dark text-portfolio-text-on-dark px-6 pt-32 pb-20 md:pt-40 md:pb-24">
-        <div className="max-w-[900px] mx-auto">
-          <span className="block font-mono text-[0.62rem] uppercase tracking-[0.15em] text-portfolio-accent mb-4">
-            Writing
+      <div className="pt-14 border-b border-journal-line">
+        <div className="max-w-[1100px] mx-auto px-6 py-3 flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-journal-ink-soft">
+          <span>
+            THE JOURNAL OF <span className="text-journal-ink font-medium">ARTIFICIAL INTEGRATION</span>
           </span>
-          <h1 className="font-instrument text-[2.8rem] md:text-[3.5rem] tracking-[-0.02em] leading-tight">
-            Thinking out loud.
-          </h1>
-          <p className="font-sans font-light text-portfolio-text-dimmed text-base md:text-lg mt-4 max-w-2xl leading-relaxed">
-            Notes on AI integration, systems thinking, and what it takes to build something
-            that lasts. Most of what I publish lives at thesaunabuild.com or on LinkedIn.
+          <span className="text-journal-ink-faint">REV 2026.06</span>
+        </div>
+      </div>
+
+      <section className="max-w-[1100px] mx-auto px-6 pt-16 md:pt-24 pb-20 md:pb-28">
+        <div className="opacity-0 animate-hero-fade-in" style={{ animationDelay: '0ms' }}>
+          <SectionHead id="§04" title="The Writing" note="Essays & notes" />
+          <p className="font-journal-sans text-journal-ink-soft max-w-[620px] text-base leading-relaxed mb-14">
+            The thesis, argued in public. Working papers on AI adoption and the discipline of
+            integration — abstracts first, because that&apos;s how busy people read.
           </p>
+        </div>
+
+        <div
+          className="border-t border-journal-line-strong opacity-0 animate-hero-fade-in"
+          style={{ animationDelay: '160ms' }}
+        >
+          {posts.map((post, i) => (
+            <Link
+              key={post.href + post.title}
+              href={post.href}
+              className="grid grid-cols-[44px_1fr] md:grid-cols-[64px_1fr_120px] items-baseline gap-x-4 md:gap-x-6 gap-y-1 py-7 border-b border-journal-line transition-colors duration-200 hover:bg-journal-rubric/[0.05] group"
+            >
+              <span className="font-mono text-[11px] text-journal-rubric pt-1">
+                N.{String(i + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h2 className="font-journal font-medium text-journal-ink text-xl md:text-[24px] leading-snug group-hover:text-journal-rubric transition-colors duration-200">
+                  {post.title}
+                </h2>
+                {post.excerpt ? (
+                  <p className="font-journal-sans text-journal-ink-soft text-[14.5px] leading-relaxed mt-2 max-w-[640px]">
+                    {post.excerpt}
+                  </p>
+                ) : null}
+              </div>
+              <span className="col-start-2 md:col-start-3 md:text-right font-mono text-[9.5px] tracking-[0.16em] text-journal-ink-faint uppercase">
+                {post.source}
+                {post.year ? ` · ${post.year}` : ''}
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 
-      <FadeIn>
-        <section className="bg-portfolio-bg py-16 md:py-24 px-6">
-          <div className="max-w-[900px] mx-auto">
-            {posts.length === 0 ? (
-              <p className="font-sans text-portfolio-text-muted">
-                Nothing published yet.
-              </p>
-            ) : (
-              <div>
-                {posts.map((post) => (
-                  <WritingLink
-                    key={`${post.source}-${post.title}`}
-                    source={post.source}
-                    title={post.title}
-                    excerpt={post.excerpt}
-                    href={post.href}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-      </FadeIn>
-
-      <PortfolioFooter />
+      <JournalFooter />
     </main>
   )
 }

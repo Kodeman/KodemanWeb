@@ -1,7 +1,18 @@
 export async function GET() {
   const baseUrl = 'https://kochaver.com'
 
-  const staticPages = ['/', '/writing', '/projects', '/connect']
+  const staticPages = [
+    '/',
+    '/writing',
+    '/evidence',
+    '/evidence/jydo',
+    '/evidence/blacktee',
+    '/evidence/avidex',
+    '/evidence/family-agent',
+    '/evidence/patina',
+    '/evidence/the-journal',
+    '/connect',
+  ]
 
   const urls = staticPages
     .map(

@@ -66,15 +66,10 @@ export function JournalNav() {
                 {link.label}
               </a>
             ))}
-            <span className="flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-journal-green">
-              <span className="w-[7px] h-[7px] rounded-full bg-journal-green animate-status-pulse" />
-              AVAILABLE
-            </span>
           </div>
 
-          {/* Mobile: status dot + hamburger */}
+          {/* Mobile: hamburger */}
           <div className="md:hidden flex items-center gap-4">
-            <span className="w-[7px] h-[7px] rounded-full bg-journal-green animate-status-pulse" />
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
