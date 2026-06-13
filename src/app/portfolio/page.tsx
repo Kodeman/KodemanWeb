@@ -57,7 +57,7 @@ const fallbackPosts: JournalPost[] = [
 export default async function PortfolioHomePage() {
   let pillars = fallbackPillars
   let socialLinks = fallbackSocialLinks
-  const lede = fallbackLede
+  let lede = fallbackLede
   let posts = fallbackPosts
 
   try {
@@ -78,9 +78,9 @@ export default async function PortfolioHomePage() {
           )
         }
       }
-      // NOTE: heroSubtext in the CMS still carries the old hero copy ("a decade…").
-      // The Journal lede ships from code until that field is rewritten for the
-      // adoption audience — see design/content-needed.md.
+      // The masthead lede reads from the CMS (heroSubtext), set to the
+      // adoption-audience copy. fallbackLede mirrors it for the DB-down case.
+      if (settingsData.heroSubtext) lede = settingsData.heroSubtext as string
     }
 
     // §04 — professional writing only: portfolio-site posts, no sauna crossover.
