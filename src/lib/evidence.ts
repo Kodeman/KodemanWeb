@@ -35,7 +35,7 @@ export const evidenceEntries: EvidenceEntry[] = [
       'Thousands of conference-room devices, one operational challenge — turned into an experience teams could actually run.',
     status: 'shipped',
     domain: 'Device operations',
-    role: 'Integration lead',
+    role: 'Co-Founder and CEO',
     scope: 'Conference-room device operations',
     audience: 'IT & AV operations teams',
     complex:
@@ -55,7 +55,7 @@ export const evidenceEntries: EvidenceEntry[] = [
       'The internal tools we built to simplify our own delivery became the product — solving the same problem for others.',
     status: 'shipped',
     domain: 'Delivery tooling',
-    role: 'Builder & operator',
+    role: 'Co-Founder and CPO',
     scope: 'Internal delivery tooling',
     audience: 'Delivery teams & their clients',
     complex:
@@ -74,7 +74,7 @@ export const evidenceEntries: EvidenceEntry[] = [
     shortDescription: 'Complex enterprise AV systems made simple to use and simple to manage.',
     status: 'shipped',
     domain: 'Enterprise AV',
-    role: 'Integration lead',
+    role: 'Programmer',
     scope: 'Enterprise AV systems',
     audience: 'IT & facilities leadership',
     complex:
