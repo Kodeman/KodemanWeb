@@ -93,6 +93,15 @@ export function JournalMasthead({ lede, thesisHref }: JournalMastheadProps) {
             PREVIOUSLY: <span className="text-journal-ink-soft">JYDO · BLACKTEE · AVIDEX</span> — FOCUS:
             AI ADOPTION &amp; INTEGRATION
           </p>
+          <p
+            className="font-mono text-[10px] tracking-[0.22em] text-journal-ink-faint mt-2.5 opacity-0 animate-hero-fade-in"
+            style={{ animationDelay: '620ms' }}
+          >
+            CERTIFICATE:{' '}
+            <span className="text-journal-ink-soft">
+              MIT SLOAN EXECUTIVE EDUCATION · AI ADOPTION · 2026
+            </span>
+          </p>
         </div>
 
         {/* Contents ledger */}

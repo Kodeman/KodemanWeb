@@ -26,11 +26,6 @@ export async function generateMetadata({ params }: EntryPageProps): Promise<Meta
   })
 }
 
-const figureHatch = {
-  backgroundImage:
-    'repeating-linear-gradient(45deg, rgba(33,27,18,0.05) 0 2px, transparent 2px 10px)',
-}
-
 export default async function EvidenceEntryPage({ params }: EntryPageProps) {
   const { slug } = await params
   const entry = getEvidenceEntry(slug)
@@ -106,42 +101,25 @@ export default async function EvidenceEntryPage({ params }: EntryPageProps) {
           ))}
         </div>
 
-        {/* Narrative + figure */}
+        {/* Narrative — three columns that line up with the metadata row above */}
         <div
-          className="grid md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-12 md:gap-16 mt-12 md:mt-16 opacity-0 animate-hero-fade-in"
+          className="grid gap-9 lg:grid-cols-3 lg:gap-0 mt-12 md:mt-16 opacity-0 animate-hero-fade-in"
           style={{ animationDelay: '280ms' }}
         >
-          <div>
-            {[
-              { k: 'THE COMPLEX', v: entry.complex },
-              { k: 'THE WORK', v: entry.work },
-              { k: 'THE SIMPLE', v: entry.simple },
-            ].map((block) => (
-              <div key={block.k} className="mb-9 last:mb-0">
-                <p className="font-mono text-[10px] tracking-[0.3em] text-journal-rubric mb-2.5">
-                  {block.k}
-                </p>
-                <p className="font-journal-sans text-journal-ink-soft text-[16.5px] leading-relaxed max-w-[520px]">
-                  {block.v}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <figure className="border border-journal-line-strong bg-journal-bright p-3 self-start">
-            <div
-              className="h-[260px] md:h-[300px] border border-journal-line flex items-center justify-center text-center font-mono text-[10px] tracking-[0.2em] text-journal-ink-faint leading-loose bg-journal-paper"
-              style={figureHatch}
-            >
-              {entry.figure.id}
-              <br />
-              SKETCH IN PRODUCTION
+          {[
+            { k: 'THE COMPLEX', v: entry.complex },
+            { k: 'THE WORK', v: entry.work },
+            { k: 'THE SIMPLE', v: entry.simple },
+          ].map((block, i) => (
+            <div key={block.k} className={i > 0 ? 'lg:pl-6' : 'lg:pr-6'}>
+              <p className="font-mono text-[10px] tracking-[0.3em] text-journal-rubric mb-2.5">
+                {block.k}
+              </p>
+              <p className="font-journal-sans text-journal-ink-soft text-[16.5px] leading-relaxed max-w-[620px]">
+                {block.v}
+              </p>
             </div>
-            <figcaption className="font-mono text-[10px] tracking-[0.1em] text-journal-ink-soft pt-3 pb-1 px-1 leading-relaxed">
-              <span className="text-journal-rubric font-medium">{entry.figure.id}</span> —{' '}
-              {entry.figure.caption}
-            </figcaption>
-          </figure>
+          ))}
         </div>
 
         {/* Outcome line */}
@@ -149,7 +127,7 @@ export default async function EvidenceEntryPage({ params }: EntryPageProps) {
           className="border-t border-journal-line-strong mt-14 md:mt-20 pt-8 flex flex-wrap items-baseline gap-x-8 gap-y-2 opacity-0 animate-hero-fade-in"
           style={{ animationDelay: '420ms' }}
         >
-          <p className="font-journal font-medium text-journal-ink text-[clamp(24px,3.4vw,40px)] leading-snug">
+          <p className="font-journal font-medium text-journal-ink text-[clamp(24px,3.4vw,40px)] leading-snug text-balance">
             {entry.outcome.lead} <span className="text-journal-rubric">{entry.outcome.accent}</span>
           </p>
           <span className="font-mono text-[9.5px] tracking-[0.24em] text-journal-ink-faint">

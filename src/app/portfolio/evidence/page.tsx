@@ -5,7 +5,6 @@ import { evidenceEntries } from '@/lib/evidence'
 import { JournalNav } from '@/components/portfolio/journal/JournalNav'
 import { JournalFooter } from '@/components/portfolio/journal/JournalFooter'
 import { SectionHead } from '@/components/portfolio/journal/SectionHead'
-import { FadeIn } from '@/components/shared/FadeIn'
 
 export const metadata: Metadata = generatePortfolioMetadata({
   title: 'The Evidence',
@@ -34,7 +33,7 @@ export default function EvidenceIndexPage() {
           <p className="font-journal-sans text-journal-ink-soft max-w-[620px] text-base leading-relaxed mb-14">
             Twenty years of the same shape of work: something complex goes in, something simple
             comes out, and it holds. Every entry follows the same anatomy — the complex, the work,
-            the simple, one figure, one outcome.
+            the simple, one outcome.
           </p>
         </div>
 
@@ -75,13 +74,6 @@ export default function EvidenceIndexPage() {
             )
           })}
         </div>
-
-        <FadeIn>
-          <p className="font-mono text-[10px] tracking-[0.16em] text-journal-ink-faint mt-8">
-            FIGURES FOR EACH ENTRY — HAND-DRAWN SCHEMATICS — ARE IN PRODUCTION. EVIDENCE BEFORE
-            ADJECTIVES.
-          </p>
-        </FadeIn>
       </section>
 
       <JournalFooter />

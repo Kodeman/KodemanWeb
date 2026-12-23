@@ -11,6 +11,9 @@ import {
 } from '@/components/portfolio/journal/WritingJournalSection'
 import { ContactColophon, type SocialLink } from '@/components/portfolio/journal/ContactColophon'
 
+// "Read the thesis" always opens the founding essay, whichever post is newest.
+const THESIS_HREF = '/writing/on-artificial-integration'
+
 const fallbackLede =
   'Everyone’s talking about Artificial Intelligence. I help organizations do the harder thing — integrate it into how people actually work, so teams get more capable, not more dependent.'
 
@@ -59,6 +62,7 @@ export default async function PortfolioHomePage() {
   let socialLinks = fallbackSocialLinks
   let lede = fallbackLede
   let posts = fallbackPosts
+  let thesisHref = '#writing'
 
   try {
     const payload = await getPayloadClient()
@@ -99,12 +103,11 @@ export default async function PortfolioHomePage() {
         href: doc.slug ? `/writing/${doc.slug}` : '#',
         source: 'LinkedIn',
       }))
+      thesisHref = THESIS_HREF
     }
   } catch {
     // Database not connected — fall back to static content silently
   }
-
-  const thesisHref = posts[0]?.href && posts[0].href !== '#' ? posts[0].href : '#writing'
 
   return (
     <main className="min-h-screen bg-journal-paper text-journal-ink">

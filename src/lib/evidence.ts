@@ -22,6 +22,7 @@ export interface EvidenceEntry {
   work: string
   simple: string
   outcome: { lead: string; accent: string }
+  /** Planned drawing. Not shown on the site until it exists. */
   figure: { id: string; caption: string }
 }
 
@@ -82,7 +83,7 @@ export const evidenceEntries: EvidenceEntry[] = [
     work:
       'Standardized the stack, simplified the management layer, designed for the person in the room — not the spec sheet.',
     simple: 'Systems people stopped noticing. They just worked.',
-    outcome: { lead: '1,000s of rooms —', accent: 'one way to run them.' },
+    outcome: { lead: 'Control software for', accent: 'Microsoft, Boeing, Google, and Adobe.' },
     figure: { id: 'FIG. 05', caption: 'The estate, before and after standardization.' },
   },
   {
@@ -140,7 +141,7 @@ export const evidenceEntries: EvidenceEntry[] = [
     complex:
       'A portfolio that claimed twenty years of making complex things simple — with nothing on the page to inspect.',
     work:
-      'Rebuilt the site as a journal: numbered sections, statused entries, every claim headed toward a figure. The same discipline the thesis asks of an AI rollout, applied to the site itself.',
+      'Rebuilt the site as a journal: numbered sections and statused entries. The same discipline the thesis asks of an AI rollout, applied to the site itself.',
     simple: 'The site is the first proof of method.',
     outcome: { lead: 'The claim —', accent: 'made inspectable.' },
     figure: { id: 'FIG. 01', caption: 'The integration gap — capability vs. adoption.' },

@@ -50,13 +50,6 @@ export function EvidenceSection() {
             )
           })}
         </div>
-
-        <FadeIn>
-          <p className="font-mono text-[10px] tracking-[0.16em] text-journal-ink-faint mt-8">
-            FIGURES FOR EACH ENTRY — HAND-DRAWN SCHEMATICS — ARE IN PRODUCTION. EVIDENCE BEFORE
-            ADJECTIVES.
-          </p>
-        </FadeIn>
       </div>
     </section>
   )
